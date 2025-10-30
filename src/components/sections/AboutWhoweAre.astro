@@ -1,0 +1,72 @@
+---
+import ScrollStackFeatures from '@common/ScrollStack.tsx';
+// import { Zap, Shield, Sparkles, Rocket, Lightbulb } from 'lucide-react';
+
+const features = [
+  {
+    icon: "sparkles",
+        title: "Generative & Agentic AI",
+    description: "Product lifecycle planning, LLM integrations, and cost optimization.",
+    color: "from-telomere-700 from-telomere-900"
+  },
+  {
+    icon: "shield",
+    title: "Data Engineering & Platforms",
+    description: "Building scalable data workflows and trusted enterprise data ecosystems."  ,
+    color: "from-telomere-700 from-telomere-900"
+  },
+  {
+    icon: "lightbulb",
+    title: "Advanced Analytics & Visualization",
+    description: "Transforming raw data into actionable insights through dashboards, reports, and predictive models.",
+    color: "from-telomere-700 from-telomere-900"
+  },
+  {
+    icon: "rocket",
+    title: "Full-Stack & Mobile Development",
+    description: "Custom applications across Python, Java, .NET, C#, iOS, and Android.",
+    color: "from-telomere-700 from-telomere-900"
+  },
+    {
+    icon: "product",
+    title: "Product Management & Strategy",
+    description: "Guiding products from concept to market with business-first thinking.",
+    color: "from-telomere-700 from-telomere-900"
+  }
+];
+---
+<!-- How we work (1/3 - 2/3) -->
+
+<section class="mx-auto max-w-[85rem] px-4 sm:px-6 lg:px-8">  
+  <div 
+  class="sticky top-10 py-14 md:py-10 lg:py-8 bg-white/10 backdrop-filter backdrop-blur-sm z-10">
+    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 md:pb-2 lg:px-12 lg:pb-2 grid grid-cols-1 gap-8 items-end">
+      
+      <div class="flex flex-col w-full mx-auto text-left self-start">
+        <div 
+        data-animate="fade-up" data-duration="500" 
+        class="w-full flex-col">
+          <p class="text-gray-600 text-sm font-medium tracking-wide uppercase my-6">
+          Who we are
+        </p>
+          <h1 class="text-2xl font-medium tracking-tight text-balance md:text-4xl md:leading-tight ">
+          <span class="text-telomere-600">Telomere</span> is a next-generation technology consulting firm specializing in:
+        </h1>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div 
+  data-animate="fade-down" data-duration="500" data-delay="500"
+  class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
+    <ScrollStackFeatures 
+        features={features} 
+        showHero={false}
+        showCTA={false}
+        client:load 
+      />
+  </div>
+
+
+</section>

@@ -1,0 +1,104 @@
+---
+import BaseLayout from "@layout/BaseLayout.astro";
+import type { WithContext, Thing } from "schema-dts";
+
+import ServiceHero from "@sections/ServiceHero.astro";
+import ServiceFeatures from "@sections/ServiceFeatures.astro";
+import Specials from "@sections/Specials.astro";
+import { ServiceHeroes } from "../../../data/services";
+import { ServiceFeatures as Features } from "../../../data/services";
+import CTA from "@sections/CTA.astro";
+
+export interface Props {
+  title: string;
+}
+
+const features = [
+  {
+    "borderClasses": "md:border-b md:border-t lg:border-t-0 lg:border-l border-telomere-700",
+    "heading": "Rapid MVP Builds",
+    "description": "Agile development cycles to validate ideas and speed market entry."
+  },
+  {
+    "borderClasses": "md:border-b md:border-t lg:border-t-0 md:border-l border-telomere-700",
+    "heading": "Enterprise-Grade Discipline",
+    "description": "SOP-driven execution that ensures reliability, scalability, and security."
+  },
+  {
+    "borderClasses": "lg:border-l border-telomere-700",
+    "heading": "Seamless Integrations",
+    "description": "Products designed to work with the systems your customers already trust."
+  },
+  {
+    "borderClasses": "md:border-l border-telomere-700",
+    "heading": "Scaling with Confidence",
+    "description": "Platforms engineered to support growth without performance trade-offs."
+  }
+];
+
+// SEO metadata for the page
+const seo = {
+  title: "Telomere - Cloud and Infrastructure",
+  description:
+    "Business Intelligence solutions enable your data to tell its story through interactive dashboards, reporting, analytics, data visualization and more.",
+};
+
+// Schema.org metadata for SEO
+const schema: WithContext<Thing> = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  inLanguage: "en-US",
+  "@id": Astro.url.href,
+  url: Astro.url.href,
+  name: "Telomere - Cloud and Infrastructure",
+  description:
+    "Business Intelligence solutions enable your data to tell its story through interactive dashboards, reporting, analytics, data visualization and more.",
+  isPartOf: {
+    "@type": "WebSite",
+    url: `${Astro.site}`,
+    name: "Telomere - Cloud and Infrastructure",
+    description:
+      "Business Intelligence solutions enable your data to tell its story through interactive dashboards, reporting, analytics, data visualization and more.",
+  },
+};
+---
+
+<BaseLayout seo={seo} schema={schema}>
+
+<ServiceHero {...ServiceHeroes.productdevelopment} />
+
+<ServiceFeatures {...Features.productdevelopment} />
+
+<Specials
+  intro="Why choose us:"
+  title='From <span class="italic font-semibold text-telomere-600 tracking-tight">MVP to Enterprise SaaS</span>, Built with Confidence.'
+  leftBox="Startup agility paired with enterprise discipline for products that grow seamlessly."
+  features={features}
+/>
+
+<CTA
+  title="Ready to get started?"
+  subTitle="Derive maximum value from your data through our expert services."
+  primaryCTA={{
+    text: "Schedule a meeting",
+    dataOpenDialog: "#contact-modal",
+    dataSource: "homepage"
+  }}
+/>
+
+<style>
+    .svgBlock::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url(/guilloche.svg);
+      background-repeat: repeat;
+      background-position: right top;
+      background-size: 20px, 20px;
+      opacity: 0.075;
+      background-clip: padding-box;
+      mask-image: linear-gradient(270deg, rgb(0, 0, 0), rgba(0, 0, 0, 0));
+      pointer-events: none;
+    }
+</style>
+</BaseLayout>

@@ -1,0 +1,31 @@
+[
+  {
+    "id": "1",
+    "title": "Generative & Agentic AI",
+    "content": "Product lifecycle planning, LLM integrations, and cost optimization."
+   
+  },
+  {
+    "id": "2",
+    "title": "Data Engineering & Platforms",
+    "content": "Building scalable data workflows and trusted enterprise data ecosystems."    
+  },
+  {
+    "id": "3",
+    "title": "Advanced Analytics & Visualization",
+    "content": "Transforming raw data into actionable insights through dashboards, reports, and predictive models."
+   
+  },
+  {
+    "id": "4",
+    "title": "Full-Stack & Mobile Development",
+    "content": "Custom applications across Python, Java, .NET, C#, iOS, and Android."
+   
+  },
+  {
+    "id": "5",
+    "title": "Product Management & Strategy",
+    "content": "Guiding products from concept to market with business-first thinking."
+   
+  }
+]

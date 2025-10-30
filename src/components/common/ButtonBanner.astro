@@ -1,0 +1,18 @@
+---
+const { text = "See how we’ve helped businesses turn challenges into measurable results.", buttonText = "Explore Case Studies", buttonLink = "#" } = Astro.props;
+---
+
+<div class="bg-telomere-500 rounded-xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between shadow-md  my-8">
+  <!-- Left text -->
+  <p class="text-white text-lg leading-snug max-w-lg">
+    {text}
+  </p>
+
+  <!-- Right button -->
+  <a
+    href={buttonLink}
+    class="w-[18rem] text-sm text-center mt-4 md:mt-0 inline-block px-6 py-3 border border-telomere-800 rounded-xl text-white font-medium hover:bg-white hover:text-[#0A0A84] transition"
+  >
+    {buttonText}
+  </a>
+</div>

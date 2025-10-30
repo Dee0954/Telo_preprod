@@ -1,0 +1,212 @@
+---
+// dynamic dialogmodal with differenr subjects linked to clicked buttons
+import X from '@images/icon-x.svg'
+const { content } = Astro.props
+---
+
+<dialog id="contact-modal" closedby="any" class="fixed inset-0 bg-bs-surface-0 m-auto z-50 p-6 md:p-12 rounded-xl w-full max-w-[95%] md:max-w-lg">
+
+  <!-- Form -->
+  <form 
+    id="demo-form"
+    name="services"
+    class="flex gap-6 flex-col" 
+    method="POST"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+  >
+    <input type="hidden" name="form-name" value="services" />
+    <input type="hidden" id="subject-field" name="subject" value="" />
+    
+    <!-- Hidden honeypot field -->
+    <div class="hidden">
+      <label>Don't fill this out: <input name="bot-field" /></label>
+    </div>
+
+    <!-- Header -->
+    <h2 id="modal-title" class="text-2xl flex justify-between items-center gap-4">
+      <span>{content.title}</span>
+      <button 
+        type="button" 
+        onclick="this.closest('dialog').close('close')" 
+        aria-label="Close"
+        class="bs-btn rounded-full !p-0 flex items-center justify-center h-10 w-10"
+      >
+        <X class="scale-75 opacity-75" width="32" height="32" />
+      </button>
+    </h2>
+
+    <!-- Content -->
+    <div class="flex flex-col gap-4">
+      <!-- Dynamic Intro Content -->
+      <div id="modal-description" class="bs-body-text mb-3" set:html={content.content} />
+      
+      <!-- Additional dynamic content sections -->
+      <div id="modal-dial" class="bs-body-text mb-3 hidden"></div>
+      <div id="modal-dial2" class="bs-body-text mb-3 hidden"></div>
+
+      <div data-role="fields" class="flex flex-col gap-4">
+        <!-- Form inputs -->
+        <label class="sr-only" for="name">Name</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          required
+          class="border-2 rounded-lg bg-bs-surface-0 border-bs-surface-3 form-input px-4 py-3"
+          placeholder="Your name"
+        />
+
+        <label class="sr-only" for="company">Company</label>
+        <input
+          id="company"
+          name="company"
+          type="text"
+          class="border-2 rounded-lg bg-bs-surface-0 border-bs-surface-3 form-input px-4 py-3"
+          placeholder="Your company"
+        />
+
+        <label class="sr-only" for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          class="border-2 rounded-lg bg-bs-surface-0 border-bs-surface-3 form-input px-4 py-3"
+          placeholder="Your email"
+        />
+      </div>
+      
+      <!-- Submit -->
+      <button 
+        type="submit" 
+        id="submit-btn"
+        class="bs-btn form-input px-4 py-3"
+        data-dialog-id="contact-modal"
+        data-role="submit"
+      >
+        <span data-role="btn-text" id="btn-text">{content.cta}</span>
+        <span data-role="btn-spinner" id="btn-spinner" class="hidden ml-2">⏳</span>
+      </button>
+    </div>
+  </form>
+  
+  <!-- Success & Error Messages -->
+  <div data-role="messages" id="form-messages" class="hidden mt-4 text-center font-medium transition-all transition-discrete"></div>
+</dialog>
+
+<script is:inline>
+  window.setModalSubject = function(buttonElement) {
+    // Use the correct modal ID that matches the dialog element
+    const modal = document.getElementById('contact-modal');
+    const subjectField = modal.querySelector('#subject-field');
+    const modalTitle = modal.querySelector('#modal-title span');
+    
+    const dialogTitle = buttonElement.getAttribute('data-dialog-title');
+
+    // Default subject
+    let subject = 'General Inquiry';
+    if (dialogTitle) {
+      subject = dialogTitle;
+      modalTitle.textContent = dialogTitle;
+    }
+    subjectField.value = subject;
+
+    if (modal) modal.showModal();
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    // Use the correct modal ID
+    const modal     = document.getElementById("contact-modal");
+    const form      = modal.querySelector("#demo-form");
+    const fields    = modal.querySelector("[data-role='fields']");
+    const messages  = modal.querySelector("#form-messages");
+    const submitBtn = modal.querySelector("#submit-btn");
+    const btnText   = modal.querySelector("#btn-text");
+    const btnSpinner= modal.querySelector("#btn-spinner");
+
+    if (!form) return;
+
+    // Store original button text
+    if (btnText && !btnText.getAttribute('data-original-text')) {
+      btnText.setAttribute('data-original-text', btnText.textContent);
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      // Loading state
+      submitBtn.disabled = true;
+      btnText.textContent = "Sending...";
+      btnSpinner.classList.remove("hidden");
+
+      const formData = new FormData(form);
+      if (!formData.get("form-name")) {
+        formData.append("form-name", form.getAttribute("name") || "services");
+      }
+      const encoded = new URLSearchParams(formData).toString();
+
+      try {
+        await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: encoded,
+        });
+
+        form.classList.add("hidden");
+        messages.classList.remove("hidden", "text-red-600");
+        messages.classList.add("text-green-600");
+        messages.textContent = "✅ Thanks! Your message has been sent.";
+      } catch (error) {
+        fields.classList.add("hidden");
+        messages.classList.remove("hidden", "text-green-600");
+        messages.classList.add("text-red-600");
+        messages.textContent = "❌ Something went wrong. Please try again.";
+
+        setTimeout(() => {
+          fields.classList.remove("hidden");
+          messages.classList.add("hidden");
+          messages.textContent = "";
+
+          submitBtn.disabled = false;
+          btnText.textContent = btnText.getAttribute('data-original-text') || "Submit";
+          btnSpinner.classList.add("hidden");
+        }, 2000);
+      }
+    });
+  });
+</script>
+
+<style>
+  dialog::backdrop {
+    background: rgba(0,0,0,0.5);
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+    backdrop-filter: blur(0);
+    scrollbar-gutter: stable;
+  }
+
+  dialog[open]::backdrop {
+    backdrop-filter: blur(50px);
+  }
+
+  @keyframes scale-up {
+    to {
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    dialog {
+      translate: 0 2rem;
+      scale: 0.8;
+    }
+    dialog[open] {
+      animation: scale-up forwards 1s;
+      animation-timing-function: var(--ease-bs-spring);
+    }
+  }
+</style>

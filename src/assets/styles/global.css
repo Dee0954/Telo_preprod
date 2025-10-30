@@ -1,0 +1,609 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap");
+/* @import "tailwindcss"; */
+/* Tailwind v3 directives */
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities; */
+
+@import "tailwindcss";
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+@plugin "tailwindcss-animate";
+
+/* Plugins will be loaded from tailwind.config.mjs, not via @plugin in CSS */
+@import "preline/variants.css";
+
+/* AOS CSS import */
+/* @import 'aos/dist/aos.css'; */
+
+@custom-variant dark (&:is(.dark *));
+
+/* Custom styles for text splitting effects */
+.splitting .char {
+  animation: fadeInUp 0.6s ease-out both;
+  animation-delay: calc(30ms * var(--char-index));
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+:root {
+  /* quick guaranteed hex values to verify scope */
+  --color-telomere-50:  #f0f7ff;
+  --color-telomere-100: #e0effe;
+  --color-telomere-200: #DEF3FC;
+  --color-telomere-300: #7db7fc;
+  --color-telomere-400: #3892f7;
+  --color-telomere-500: #03045e; /* primary dark blue */
+  --color-telomere-600: #0846c6;
+  --color-telomere-700: #00b4d8;
+  --color-telomere-800: #90e0ef;
+  --color-telomere-900: #caf0f8;
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+@theme {
+  /* https://tailwindcss.com/docs/colors#customizing-your-colors */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-black: rgba(0,0,0,1);
+  --color-white: rgba(255,255,255,1);
+  --color-off-white: oklch(0.9752 0.0167 215.46); /*oklch(97.8% 0.012 240);*/
+
+  --color-telomere-50: oklch(97.8% 0.012 240);   /* #f0f7ff */
+  --color-telomere-100: oklch(95.2% 0.025 240);  /* #e0effe */
+  --color-telomere-200: oklch(87.5% 0.065 240);  /* #bad7fd */
+  --color-telomere-300: oklch(78.2% 0.115 240);  /* #7db7fc */
+  --color-telomere-400: oklch(68.5% 0.165 240);  /* #3892f7 */
+  --color-telomere-500: oklch(15.8% 0.085 264);  /* #03045e - Primary dark blue */
+  --color-telomere-600: oklch(42.5% 0.135 264);  /* #0846c6 - Medium blue */
+  --color-telomere-700: oklch(70.2% 0.098 200);  /* #00b4d8 - Light blue/cyan */
+  --color-telomere-800: oklch(88.5% 0.055 200);  /* #90e0ef - Light cyan */
+  --color-telomere-900: oklch(94.2% 0.032 200);  /* #caf0f8 - Very light cyan */
+
+  --color-slate-50: oklch(0.984 0.003 247.858);
+  --color-slate-100: oklch(0.968 0.007 247.896);
+  --color-slate-200: oklch(0.929 0.013 255.508);
+  --color-slate-300: oklch(0.869 0.022 252.894);
+  --color-slate-400: oklch(0.704 0.04 256.788);
+  --color-slate-500: oklch(0.554 0.046 257.417);
+  --color-slate-600: oklch(0.446 0.043 257.281);
+  --color-slate-700: oklch(0.372 0.044 257.287);
+  --color-slate-800: oklch(0.279 0.041 260.031);
+  --color-slate-900: oklch(0.208 0.042 265.755);
+  --color-slate-950: oklch(0.129 0.042 264.695);
+
+  --color-telomere-50: oklch(97.8% 0.012 240);   /* #f0f7ff */
+  --color-telomere-100: oklch(95.2% 0.025 240);  /* #e0effe */
+  --color-telomere-200: oklch(87.5% 0.065 240);  /* #bad7fd */
+  --color-telomere-300: oklch(78.2% 0.115 240);  /* #7db7fc */
+  --color-telomere-400: oklch(68.5% 0.165 240);  /* #3892f7 */
+  --color-teal-100: oklch(15.8% 0.085 264);  /* #03045e - Primary dark blue */
+  --color-teal-200: oklch(42.5% 0.135 264);  /* #0846c6 - Medium blue */
+  --color-teal-300: oklch(70.2% 0.098 200);  /* #00b4d8 - Light blue/cyan */
+  --color-teal-400: oklch(88.5% 0.055 200);  /* #90e0ef - Light cyan */
+  --color-teal-500: oklch(94.2% 0.032 200);  /* #caf0f8 - Very light cyan */
+
+  --color-teal-50: oklch(99.48% 0.0032 197.11);
+
+  --color-teal-600: oklch(78.05% 0.0652 195.9);
+  --color-teal-700: oklch(69.85% 0.0817 195.44);
+  --color-teal-800: oklch(0.4 0.21 261.72);
+  --color-teal-900: oklch(0.5633 0.107 173.96);
+  --color-teal-950: oklch(32.68% 0.047 195.1);
+
+  /* https://tailwindcss.com/docs/font-family#customizing-your-theme */
+  --font-dm-sans: "Instrument Sans", sans-serif;
+  --font-work-sans: "Instrument Sans", sans-serif;
+}
+
+@theme inline {
+  --animate-scroll: scroll var(--duration, 40s) var(--direction, forwards) linear infinite;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  @keyframes scroll {
+    to {
+      transform: translate(calc(-50% - 0.5rem));
+    }
+  }
+
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --radius-md: calc(var(--radius) - 2px);
+
+  --radius-lg: var(--radius);
+
+  --radius-xl: calc(var(--radius) + 4px)
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+ html {
+  scroll-behavior: smooth;
+ }
+  body {
+    @apply font-work-sans;
+    background-color: #EBFAFE;
+
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .dm-sans {
+    @apply font-dm-sans;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+/* now your custom layers */
+/* @layer components {
+  .card {
+    @apply relative z-10 flex h-full flex-col border-dashed border-slate-300 p-4 
+           before:absolute before:inset-0 before:-z-1 
+           before:bg-gradient-to-b before:opacity-0 
+           hover:before:from-transparent hover:before:via-transparent hover:before:to-teal-500/20 hover:before:opacity-100
+           focus:outline-none focus:before:from-transparent focus:before:via-transparent focus:before:to-teal-500/20 focus:before:opacity-100;
+  }
+  @screen md {
+    .card {
+      @apply p-6;
+    }
+  }
+} */
+@utility card { @apply relative z-10 flex h-full flex-col border-hidden border-slate-200 p-4 before:absolute before:inset-0 before:-z-1 before:bg-linear-to-b/oklch before:via-80% before:opacity-0 hover:before:from-transparent hover:before:via-transparent hover:before:to-teal-500/20 hover:before:opacity-100 focus:outline-hidden focus:before:from-transparent focus:before:via-transparent focus:before:to-teal-500/20 focus:before:opacity-100 md:p-6; }
+
+.fade-in-onload {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+  .fade-in-element {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transition-delay: var(--animation-delay, 0ms);
+  }
+
+  .fade-in-element.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  overflow: hidden;
+}
+.hero-section h1 {
+  width: 55vw;
+  font-weight: 600;
+}
+
+.hero {
+  background:transparent url(../images/hero3.avif) bottom center no-repeat;
+  background-size: cover;
+}
+@media (max-width:768px) {
+  .hero-section h1 {
+    width: 85vw;
+  }
+  .hero-section {
+    height:55vh;
+  }
+}
+/* Hero image bg */
+.servhero {
+  background: #03032A;
+background: linear-gradient(0deg,rgba(3, 3, 42, 1) 0%, rgba(3, 4, 94, 1) 72%, rgba(0, 180, 216, 1) 100%);
+}
+
+.overlay-gradient {
+  background: linear-gradient(
+    180deg,
+    #00B4D8 0%,
+    #03045E 44.81%,
+    #03032A 97.12%
+  );
+}
+.mainservice:before, .maintestimonial:before {
+  content: ' ';
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.2;
+  z-index: -1;
+  background:white url(../images/scatter_dots.svg) bottom left no-repeat;
+
+    background-size: 100%;
+    -webkit-backdrop-filter: opacity(0.2);
+       backdrop-filter: opacity(0.2);
+    background-position: 200% 61%;
+}
+
+.maintestimonial:before {
+  background-position: 0% 61%;
+}
+@media (max-width:768px) {
+  .mainservice:before { 
+    background-size: 450%;
+    background-position: 60% 10%;}
+}
+
+
+footer{
+  background:var(--color-telomere-500) url(../images/scatter_dots_ftr.svg) right top no-repeat;  
+  background-size: 90%;
+  -webkit-backdrop-filter: opacity(0.2);
+  backdrop-filter: opacity(0.2);
+  background-position: 200% 61%;
+  background-blend-mode: soft-light;
+}
+
+.bg-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color:transparent;
+  z-index: -9;
+}  
+  /* background: #57C785;
+  background: linear-gradient(180deg, rgba(87, 199, 133, 1) 0%, rgba(154, 223, 175, 1) 3%, rgba(241, 255, 231, 1) 33%, rgba(255, 255, 255, 1) 62%, rgba(255, 255, 255, 1) 83%, rgba(241, 255, 231, 1) 100%); */
+
+.nav-link {
+  display: inline-block;
+  text-decoration: none;
+  text-underline-offset: 4px;
+  transition: all ease 0.5s;
+  }
+.nav-link:hover {
+  /* text-decoration: underline; */
+
+  color: var(--color-teal-800);
+}  
+.nav-link.active {
+  /* text-decoration: underline; */
+
+  color: var(--color-teal-800);
+  /* or any other styling you prefer */
+}
+
+.typewriter {
+      overflow: hidden;              /* Ensures the text stays inside */
+      border-right: 2px solid #000;  /* Cursor effect */
+      white-space: nowrap;
+      animation: typing 4s steps(40, end), blink 0.75s step-end infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent }
+    }
+
+.bs-container {
+    display: flex;
+    justify-content: center;
+}
+.js-fc-swiper.swiper {
+ height:15rem;
+}
+
+.service_slide {
+display: grid;
+grid-template-rows: 1fr 1fr 3rem 2rem;
+background: linear-gradient(0deg,rgb(255,255,255) 0%, rgba(241, 241, 246) 72%, rgba(3, 4, 94, 1) 100%);
+/* background: linear-gradient(180deg, #00B4D8 0%, #90E0EF 33.59%, #DEF3FC 44.23%, #F4F5F5 97.6%); */
+box-shadow: 8.70432px 8.70432px 43.5216px 2.6113px rgba(39, 92, 141, 0.1);
+border-radius: 25px;
+
+} 
+.service {
+  display: grid;
+}
+.service_intro {grid-row:1/2; grid-column:1/5;display: flex; flex-direction: column; gap: 2rem;}
+.service_right {grid-row:1/2; grid-column: 3/11;}
+.service_arrows {grid-row:1/2; grid-column: 1/3;}
+.service_indicator {grid-row:1/2; grid-column: 4/10; justify-items: end; z-index: 1000;}
+.service_car {grid-row:2/3; grid-column: 4/10; }
+
+.testicard {
+  background: linear-gradient(180deg, rgba(244, 244, 244, 0.5) 57.69%, rgba(202, 240, 248, 0.5) 100%);
+  box-shadow: inset 0px 0px 4.16667px 0.208333px rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(12.5px);/* Note: backdrop-filter has minimal browser support */
+  border-radius: 25px; 
+  /* display:grid;
+  grid-template-rows: 1rem 1rem 1fr 6rem;
+  grid-template-columns: 7rem 1fr; gap:0.5rem; */
+}
+.tm_qmark {grid-column: 1/2;grid-row:1/3;}
+.tm_quotes {grid-column: 2/3;grid-row:2/4;}
+.tm_logo {grid-column: 1/2;grid-row:4/5;}
+.tm_author {grid-column: 2/3;grid-row:4/5;}
+
+@media (max-width:768px) {
+
+  footer{
+
+  background-size: 200%;
+  background-position: 100% 61%;
+}
+
+.service, .service_car, .service_container {
+  display: flex;
+  flex-direction: column;
+}
+.service_car {width: 85vw;}
+  .hero-content h1 {
+    font-size: 3rem;
+    /* padding-top: 20rem; */
+    line-height: 3.5rem;
+  }
+  .js-fc-swiper.swiper {
+    height: 15rem;
+    width: 90vw;}
+}
+
+.sbox {
+    border-bottom-color: honeydew;
+    border-top-color: greenyellow;
+    border-right-color: honeydew;
+    border-top-width: 1px;
+    border-left-width: 2px;
+}
+.sbox:hover {
+  transform: translateY(-.2rem);
+  background-color: white;
+  transition: all .3s ease-in-out;
+}
+.sbox:hover h2 {
+  opacity:1;
+  transition: all .3s;
+}
+
+#form-messages {
+  z-index: 100;
+  color: black!important;
+}
+
+.breadcrumb {
+  padding: 1rem 0;
+  font-size: 0.9rem;
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumb li {
+  display: flex;
+  align-items: center;
+}
+
+.breadcrumb a {
+  color: var(--color-slate-500);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb span[aria-current="page"] {
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 500;
+}
+
+.breadcrumb .separator {
+  margin: 0 0.5rem;
+  color: #999;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* CSS-only solution using scroll behavior */
+.scroll-logo {
+  transition: all 0.5s ease-out;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-logo {
+    animation: logoShrink linear both;
+    animation-timeline: scroll();
+    animation-range: 0px 200px;
+    transition: all 500ms ease-in-out;
+  }
+  
+  @keyframes logoShrink {
+    to {
+      transform: scale(0.85);
+    }
+  }
+}
+
+/* Fallback for browsers that don't support scroll-timeline */
+@supports not (animation-timeline: scroll()) {
+  nav.scrolled .scroll-logo {
+    transform: scale(0.85);
+  }
+}
+
+/* Navbar scroll effects */
+.scroll-nav {
+  transition: padding 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding-top: 1rem; /* py-4 equivalent */
+  padding-bottom: 1rem; /* py-4 equivalent */
+}
+
+/* .scroll-logo {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+} */
+
+/* Optional: More dramatic reduction */
+.scroll-nav.scrolled {
+  padding-top: 0.1rem; /* py-1.5 */
+  padding-bottom: 0.1rem; /* py-1.5 */
+}
+
+/*.scroll-logo.scrolled {
+  transform: scale(0.8);  Logo becomes 20% smaller
+} */
+
+
+::selection {
+  background-color:var(--color-telomere-800)!important; /* Sets the background color of selected text to yellow */
+  color:var(--color-telomere-500);            /* Sets the text color of selected text to black */
+}
+
+/* For older Firefox versions (though ::selection is generally supported now) */
+::-moz-selection {
+  background-color: var(--color-telomere-800);
+  color: var(--color-telomere-500);  
+}

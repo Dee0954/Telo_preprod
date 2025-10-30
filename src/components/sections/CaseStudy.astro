@@ -1,0 +1,24 @@
+---
+import TwoColumnScrollStack from '@common/tcss.astro';
+import rightItemsData from '@/data/cstudy.json';
+
+const leftContent = {
+  subtitle: "Our Clients & Impact",
+  title: "Partnerships That Deliver Real Results",
+  description: "Over the years, we’ve partnered with a diverse portfolio of organizations — from high-growth disruptors to federal agencies and global brands.  "
+};
+
+---
+
+<section 
+data-animate="fade-down" 
+class="mx-auto max-w-[85rem] relative isolate px-6 pt-6 sm:px-16 md:pt-8 lg:flex lg:gap-x-18 lg:px-24">
+<!-- Background SVG -->
+
+  <TwoColumnScrollStack 
+  leftContent={leftContent}
+  rightItems={rightItemsData}
+  
+/>
+</section>
+<!-- client:load  -->

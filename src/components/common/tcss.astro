@@ -1,0 +1,226 @@
+---
+interface ScrollItem {
+  icon?: string;
+  image?: string;
+  title: string;
+  description: string;
+  color?: string;
+  button?: {
+    text: string;
+    link: string;
+  };
+}
+
+interface Props {
+  leftContent: {
+    title: string;
+    subtitle?: string;
+    description: string;
+  };
+  rightItems: ScrollItem[];
+}
+
+const { leftContent, rightItems } = Astro.props;
+---
+
+<div class="scroll-stack-container relative" style={`min-height: ${rightItems.length * 80}vh`}>
+  <div class="sticky top-0 py-12 mainservice">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 md:mt-36">
+      
+      <!-- Left Column - Fixed Content -->
+      <div class="flex flex-col justify-center lg:pr-8">
+        {leftContent.subtitle && (
+          <p class="text-sm font-medium tracking-wide uppercase mb-4 text-slate-500">
+            {leftContent.subtitle}
+          </p>
+        )}
+        <h2 class="text-3xl font-medium tracking-tight text-balance md:text-pretty text-telomere-500 md:text-5xl md:leading-tight">
+          {leftContent.title}
+        </h2>
+        <div 
+          class="text-lg md:text-xl text-slate-600 leading-relaxed"
+          set:html={leftContent.description}
+        />
+
+        <!-- Progress Indicator - Desktop -->
+        <div class="hidden lg:flex flex-col gap-3 mt-12">
+          {rightItems.map((item, i) => (
+            <div class="flex items-center gap-3">
+              <div 
+                class="progress-bar h-1 rounded-full transition-all duration-300 bg-slate-300 w-8"
+                data-index={i}
+              />
+              <span 
+                class="progress-text text-sm font-medium transition-all duration-300 text-slate-400"
+                data-index={i}
+              >
+                {item.title}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right Column - Scroll Stack -->
+      <div class="relative" style="min-height: 500px;">
+        {rightItems.map((item, index) => (
+          <div 
+            class="stack-card absolute inset-0 transition-all duration-700 ease-out mt-42"
+            data-index={index}
+          >
+            <div class="bg-white border border-slate-200 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+              
+              <div class="flex flex-row justify-between">
+                <h3 class="mb-4 mt-0 md:mt-8 mb-6 md:mb-8 font-medium text-telomere-500 tracking-tight text-pretty text-xl md:text-2xl">
+                  {item.title}
+                </h3>
+                
+                <!-- Icon or Image -->
+                {item.image ? (
+                  <div class="w-24 h-24 rounded-full flex items-center justify-center mb-6">
+                    <img 
+                      src={item.image} 
+                      alt={item.title}
+                      class="w-full h-full object-contain"
+                    />
+                  </div>
+                ) : item.icon && (
+                  <div class={`w-16 h-16 rounded-xl bg-gradient-to-br ${item.color || 'from-blue-500 to-cyan-500'} p-0.5 shadow-md mb-6`}>
+                    <div class="w-full h-full bg-white rounded-xl flex items-center justify-center">
+                      <!-- Icon placeholder - you can add lucide icons or SVGs here -->
+                      <span class="text-2xl">🎯</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+              
+              <!-- Content with HTML support -->
+              <div 
+                class="text-base md:text-lg text-slate-600 leading-relaxed"
+                set:html={item.description}
+              />
+
+              <!-- Optional Button -->
+              {item.button && (
+                <div class="mt-6">
+                  <a 
+                    href={item.button.link}
+                    class="inline-flex items-center gap-2 px-6 py-3 bg-telomere-500 text-white font-medium rounded-lg hover:bg-telomere-600 transition-colors duration-200"
+                  >
+                    {item.button.text}
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </a>
+                </div>
+              )}
+
+              <!-- Progress Indicator - Mobile -->
+              <div class="flex lg:hidden gap-2 mt-6">
+                {rightItems.map((_, i) => (
+                  <div
+                    class="mobile-progress h-1.5 rounded-full transition-all duration-300 bg-slate-300 w-8"
+                    data-index={i}
+                    data-card-index={index}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  const containers = document.querySelectorAll('.scroll-stack-container');
+  
+  containers.forEach(container => {
+    const cards = container.querySelectorAll('.stack-card');
+    const progressBars = container.querySelectorAll('.progress-bar');
+    const progressTexts = container.querySelectorAll('.progress-text');
+    const totalCards = cards.length;
+
+    let activeIndex = 0;
+
+    function updateCards() {
+      if (!container) return;
+
+      const rect = container.getBoundingClientRect();
+      const containerTop = rect.top + window.scrollY;
+      const containerHeight = rect.height;
+      const scrollPosition = window.scrollY;
+      const windowHeight = window.innerHeight;
+
+      const scrollStart = containerTop - windowHeight * 0.5;
+      const scrollEnd = containerTop + containerHeight - windowHeight * 0.5;
+
+      let newIndex;
+      if (scrollPosition < scrollStart) {
+        newIndex = 0;
+      } else if (scrollPosition > scrollEnd) {
+        newIndex = totalCards - 1;
+      } else {
+        const progress = (scrollPosition - scrollStart) / (scrollEnd - scrollStart);
+        newIndex = Math.min(Math.floor(progress * totalCards), totalCards - 1);
+        newIndex = Math.max(0, newIndex);
+      }
+
+      if (newIndex !== activeIndex) {
+        activeIndex = newIndex;
+      }
+
+      cards.forEach((card, index) => {
+        const isActive = index === activeIndex;
+        const isPast = index < activeIndex;
+
+        const scale = isActive ? 1 : isPast ? 0.92 : 0.96;
+        const opacity = isActive ? 1 : isPast ? 0 : 0.5;
+        const translateY = isPast ? -40 : (index - activeIndex) * 15;
+
+        card.style.transform = `translateY(${translateY}px) scale(${scale})`;
+        card.style.opacity = opacity;
+        card.style.zIndex = totalCards - index;
+      });
+
+      // Update desktop progress indicators
+      progressBars.forEach((bar, i) => {
+        if (i === activeIndex) {
+          bar.classList.remove('w-8', 'bg-slate-300');
+          bar.classList.add('w-16', 'bg-gradient-to-r', 'from-blue-500', 'to-cyan-500');
+        } else {
+          bar.classList.remove('w-16', 'bg-gradient-to-r', 'from-blue-500', 'to-cyan-500');
+          bar.classList.add('w-8', 'bg-slate-300');
+        }
+      });
+
+      progressTexts.forEach((text, i) => {
+        if (i === activeIndex) {
+          text.classList.remove('text-slate-400');
+          text.classList.add('text-slate-900');
+        } else {
+          text.classList.remove('text-slate-900');
+          text.classList.add('text-slate-400');
+        }
+      });
+
+      // Update mobile progress - only for the active card
+      const activeCard = cards[activeIndex];
+      const mobileProgress = activeCard.querySelectorAll('.mobile-progress');
+      mobileProgress.forEach(dot => {
+        const dotIndex = parseInt(dot.dataset.index);
+        if (dotIndex === activeIndex) {
+          dot.classList.remove('w-8', 'bg-slate-300');
+          dot.classList.add('w-12', 'bg-gradient-to-r', 'from-blue-500', 'to-cyan-500');
+        } else {
+          dot.classList.remove('w-12', 'bg-gradient-to-r', 'from-blue-500', 'to-cyan-500');
+          dot.classList.add('w-8', 'bg-slate-300');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateCards);
+    updateCards();
+  });
+</script>

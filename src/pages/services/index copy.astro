@@ -1,0 +1,77 @@
+---
+import BaseLayout from "@layout/BaseLayout.astro";
+import Threads from "@/components/Threads"
+import HorizontalContentSlider from "@/components/common/HorizontalContentSlider";
+
+const pageContent = {
+  pageTitle: "Telomere's Services",
+  content: "High-ROI Data Solutions, Delivered with Big-Firm expertise at leaner costs.",
+  sectionTitle: "AI-Driven Insights That Tackle Complexity Faster Than Ever.",
+  subTitle: "OUR CORE EXPERTISE",
+};
+
+---
+
+<BaseLayout>
+  
+  <section class="bg-linear-to-br/oklch from-white via-telomere-800 to-telomere-500">
+    
+    <div class="mx-auto max-w-[85rem] px-4 pb-12 pt-48 sm:px-6 lg:px-8">
+      
+      <div class="max-w-7xl">
+        <div class="mx-auto max-w-3xl lg:mx-0">
+          <h1
+            class="text-balance text-4xl text-slate-800 sm:text-5xl md:text-6xl lg:text-7xl"
+          >
+            {pageContent.pageTitle}
+          </h1>
+          <p
+            class="mt-8 text-pretty text-lg font-medium text-slate-700 sm:text-xl/8"
+          >
+            {pageContent.content}
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="w-full h-[70vh] absolute top-0 right-0 z-0">
+  <Threads client:load className="w-full h-full" enableMouseInteraction />
+  </div>
+  </section>
+  <section
+  class="mx-auto w-full px-0 py-10 sm:px-3 lg:px-0 md:pt-4 md:pb-14 lg:pb-20 lg:pt-2 bg-linear-to-br/oklch from-telomere-800 to-telomere-500 overflow-hidden"
+>
+
+  <div
+    class="mainservice relative isolate bg-white rounded-t-[3rem] overflow-hidden px-6 pt-16 shadow-xl sm:px-16 md:pt-24 lg:flex lg:gap-x-20 lg:pl-24 lg:pr-0 lg:pt-0"
+  >
+    {/* Section content for title, subtitle, and button */}
+    <div class="w-full py-12 px-4">
+      <div class="max-w-7xl mx-auto">
+        
+        
+        {/* Grid Layout: Intro Left, Carousel Right */}
+        <div class="service grid grid-cols-1 lg:grid-cols-10 gap-4 lg:gap-8 items-center">
+          <div class="service_intro self-start">
+
+            <p class="text-gray-600 text-sm font-medium tracking-wide uppercase my-6">
+              {pageContent.subTitle}
+            </p>
+            <h1 class="text-3xl font-medium tracking-tight text-balance text-teal-800 md:text-5xl md:leading-tight ">
+              {pageContent.sectionTitle}
+            </h1>
+          </div>
+
+
+          {/* Right Side - Carousel Section */}
+          <div class="service_right grid grid-cols-1 lg:grid-rows-[3rem_minmax(60vh,1fr)] lg:grid-cols-8 lg:grid-rows-2 gap-4 lg:gap-8 items-center">
+            <HorizontalContentSlider client:load />
+          </div>
+          
+          <div
+            class="from-white pointer-events-none absolute mt-16 inset-y-0 right-0 w-1/4 bg-gradient-to-l"
+          >
+        </div>
+      </div>
+    </div>
+</section>
+</BaseLayout>

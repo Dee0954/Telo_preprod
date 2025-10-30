@@ -1,0 +1,391 @@
+---
+import BaseLayout from "@layout/BaseLayout.astro";
+import type { WithContext, Thing } from "schema-dts";
+import DynamicBreadcrumb from "@common/DynamicBreadcrumb.astro";
+import Threads from "@/components/Threads"
+import TechStackBlock from '@sections/TechStackBlock.astro';
+
+const techStack = {
+  "Artificial Intelligence & Machine Learning": {
+    "Tools & IDEs": [
+      { name: "Google Colab", logo: "/logos/googlecolab.svg" },
+      { name: "Visual Studio Code", logo: "/logos/vscode.svg" },
+      { name: "PyCharm Pro", logo: "/logos/pycharm.svg" },
+      { name: "Cursor", logo: "/logos/cursor.svg" },
+      { name: "Lovables", logo: "/logos/lovable.svg" },
+      { name: "GitHub Copilot", logo: "/logos/githubcopilot.svg" },
+      { name: "ChatGPT-5", logo: "/logos/openai.svg" },
+      { name: "Claude 3.5+", logo: "/logos/claude.svg" },
+      { name: "OpenAI APIs", logo: "/logos/openai.svg" }
+    ],
+    "Platforms": [
+      { name: "AWS Bedrock", logo: "/logos/awsbedrock.svg" },
+      { name: "AWS Sagemaker", logo: "/logos/awssagemaker.svg" },
+      { name: "Azure AI Services", logo: "/logos/azureai-color.svg" },
+      { name: "Azure Simplechat", logo: "/logos/Microsoft_Azure.svg" },
+      { name: "GCP Vertex AI", logo: "/logos/vertex.svg" }
+    ],
+    "Frameworks & Libraries": [
+      { name: "PyTorch", logo: "/logos/pytorch.svg" },
+      { name: "TensorFlow", logo: "/logos/tensorflow.svg" },
+      { name: "Scikit-learn", logo: "/logos/scikitlearn.svg" },
+      { name: "HuggingFace", logo: "/logos/huggingface.svg" },
+      { name: "LangChain", logo: "/logos/langchain.svg" }
+    ],
+    "MLOps": [
+      { name: "MLflow", logo: "/logos/mlflow.svg" },
+      { name: "Kubeflow", logo: "/logos/kubeflow.svg" },
+      { name: "Weights & Biases", logo: "/logos/weightsandbiases.svg" }
+    ]
+  },
+  "Cloud Infrastructure": {
+    "Cloud Providers": [
+      { name: "Amazon Web Services (AWS)", logo: "/logos/AWS.svg" },
+      { name: "Google Cloud Platform (GCP)", logo: "/logos/googlecloud.svg" },
+      { name: "Microsoft Azure", logo: "/logos/Microsoft_Azure.svg" }
+    ],
+    "Cloud Databases": [
+      { name: "Snowflake", logo: "/logos/snowflake.svg" },
+      { name: "AWS Aurora / Redshift / RDS", logo: "/logos/aws.svg" },
+      { name: "Azure Database Service", logo: "/logos/AzureSQLDatabase.svg" },
+      { name: "Google BigQuery", logo: "/logos/googlebigquery.svg" }
+    ],
+    "On-Prem / Hybrid Databases": [
+      { name: "MS SQL Server", logo: "/logos/MicrosoftSQLServer.svg" },
+      { name: "MariaDB", logo: "/logos/mariadb.svg" },
+      { name: "PostgreSQL", logo: "/logos/postgresql.svg" },
+      { name: "MySQL", logo: "/logos/mysql.svg" },
+      { name: "ArcGIS", logo: "/logos/arcgis.svg" },
+      { name: "MongoDB", logo: "/logos/mongodb.svg" },
+      { name: "DynamoDB", logo: "/logos/dynamod.svg" }
+    ]
+  },
+  "Programming Languages": {
+    "Languages": [
+      { name: "SQL", logo: "/logos/sql.svg" },
+      { name: "Python", logo: "/logos/python.svg" },
+      { name: "R", logo: "/logos/r.svg" },
+      { name: "JavaScript / TypeScript", logo: "/logos/javascript.svg" },
+      { name: "Java", logo: "/logos/java.svg" },
+      { name: "PHP", logo: "/logos/php.svg" },
+      { name: "Ruby", logo: "/logos/ruby.svg" }
+    ]
+  },
+  "ETL / Data Engineering": {
+    "Tools & Platforms": [
+      { name: "Informatica", logo: "/logos/informatica.svg" },
+      { name: "Matillion", logo: "/logos/matillion.svg" },
+      { name: "Talend", logo: "/logos/talend.svg" },
+      { name: "Apache Airflow", logo: "/logos/apacheairflow.svg" },
+      { name: "FiveTran", logo: "/logos/fivetran.svg" },
+      { name: "Alteryx", logo: "/logos/alteryx.svg" },
+      { name: "dbt (Data Build Tool)", logo: "/logos/dbt.svg" },
+      { name: "Apache Spark", logo: "/logos/apache-spark.svg" },
+      { name: "Hadoop", logo: "/logos/hadoop.svg" },
+      { name: "Apache Kafka", logo: "/logos/Apache_Kafka.svg" },
+      { name: "Databricks (Lakehouse / Data Lake)", logo: "/logos/databricks.svg" }
+    ]
+  },
+  "Data Visualization": {
+    "Tools": [
+      { name: "Tableau", logo: "/logos/tableau.svg" },
+      { name: "Power BI", logo: "/logos/powerbi.svg" },
+      { name: "Qlik", logo: "/logos/qlik.svg" }
+    ]
+  },
+  "Full Stack Development": {
+    "Frontend": [
+      { name: "React", logo: "/logos/react.svg" },
+      { name: "Angular", logo: "/logos/angular.svg" },
+      { name: "Vue.js", logo: "/logos/vue.svg" },
+      { name: "Next.js", logo: "/logos/nextjs.svg" }
+    ],
+    "Backend": [
+      { name: "Node.js (Express.js)", logo: "/logos/node16.svg" },
+      { name: "Django", logo: "/logos/django.svg" },
+      { name: "Flask", logo: "/logos/flask.svg" },
+      { name: "Ruby on Rails", logo: "/logos/rubyonrails.svg" },
+      { name: "Spring Boot", logo: "/logos/springboot.svg" },
+      { name: ".NET Core", logo: "/logos/dotnet.svg" },
+      { name: "Laravel (PHP)", logo: "/logos/laravel.svg" }
+    ],
+    "Databases": [
+      { name: "PostgreSQL", logo: "/logos/postgresql.svg" },
+      { name: "MongoDB", logo: "/logos/mongodb.svg" },
+      { name: "DynamoDB", logo: "/logos/dynamod.svg" }
+    ]
+  },
+  "Quality Assurance / Testing": {
+    "Tools & Frameworks": [
+      { name: "Selenium", logo: "/logos/selenium.svg" },
+      { name: "Playwright", logo: "/logos/playwright.svg" },
+      { name: "Postman", logo: "/logos/postman.svg" },
+      { name: "Cypress", logo: "/logos/cypress.svg" },
+      { name: "Jest", logo: "/logos/jest.svg" },
+      { name: "Mocha/Chai", logo: "/logos/mocha.svg" },
+      { name: "JUnit", logo: "/logos/junit5.svg" },
+      { name: "TestNG" },
+      { name: "PyTest", logo: "/logos/pytest.svg" },
+      { name: "Cucumber (BDD)", logo: "/logos/cucumber.svg" }
+    ]
+  },
+  "DevOps & Infrastructure Automation": {
+    "CI/CD & Orchestration": [
+      { name: "Docker", logo: "/logos/docker.svg" },
+      { name: "Kubernetes", logo: "/logos/kubernetes.svg" },
+      { name: "Terraform", logo: "/logos/terraform.svg" },
+      { name: "Ansible", logo: "/logos/ansible.svg" },
+      { name: "Jenkins", logo: "/logos/jenkins.svg" },
+      { name: "GitHub Actions", logo: "/logos/githubactions.svg" },
+      { name: "GitLab CI/CD", logo: "/logos/gitlab.svg" },
+      { name: "ArgoCD", logo: "/logos/argo.svg" }
+    ],
+    "Monitoring & Observability": [
+      { name: "Prometheus", logo: "/logos/prometheus.svg" },
+      { name: "Grafana", logo: "/logos/grafana.svg" },
+      { name: "Datadog", logo: "/logos/datadog.svg" },
+      { name: "Splunk", logo: "/logos/splunk.svg" },
+      { name: "ELK (Elasticsearch, Logstash, Kibana)", logo: "/logos/elk.svg" }
+    ]
+  }
+};
+
+const aboutData = {
+  title: "Telomere's Technology Stack",
+  description:
+    "Our solutions are built on a foundation of modern, proven technologies designed for performance and scalability.",
+  heading: "Powering Results with the Right Technology Stack",
+  sectionheading: "The Tools Behind Our Expertise",
+    statistics: [
+    {
+      label: "Industry Sectors Served",
+      value: "15+",
+    },
+    {
+      label: "Data Points Processed",
+      value: "Billions",
+    },
+    {
+      label: "Custom Reports Generated",
+      value: "500,000+",
+    },
+  ],
+};
+
+// Data describing the expertise section
+const expertiseData = {
+  title: "Our Expertise:",
+
+  expertise: [
+    {
+      title: "AI-Powered Insights:",
+      description:
+        "Uncover deep insights and predict trends with advanced AI algorithms for proactive decision-making.",
+    },
+    {
+      title: "Real-Time Data Visualization:",
+      description:
+        "Transform data into interactive visuals, tracking key metrics in real-time for actionable insights.",
+    },
+    {
+      title: "Predictive Analytics Engine:",
+      description:
+        "Leverage machine learning to forecast trends and identify opportunities, staying ahead of the curve.",
+    },
+  ],
+};
+
+// SEO metadata for the page
+const seo = {
+  title: "Technology stack | Telomere LLC",
+  description: "Business Intelligence solutions enable your data to tell its story through interactive dashboards, reporting, analytics, data visualization and more.",
+};
+
+// Schema.org metadata for SEO
+const schema: WithContext<Thing> = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "inLanguage": "en-US",
+  "@id": Astro.url.href,
+  "url": Astro.url.href,
+  "name": "About Telomere LLC",
+  "description": "Business Intelligence solutions enable your data to tell its story through interactive dashboards, reporting, analytics, data visualization and more.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "url": `${Astro.site}`,
+    "name": "Telomere LLC",
+    "description": "Business Intelligence solutions enable your data to tell its story through interactive dashboards, reporting, analytics, data visualization and more."
+  }
+};
+---
+
+<BaseLayout seo={seo} schema={schema}>
+<section class="servhero relative rounded-b-[3rem] overflow-hidden">
+  <div class="w-full h-[40vh] absolute top-0 right-0 z-0 mix-blend-overlay">
+  <Threads client:load className="w-full h-full" enableMouseInteraction />
+  </div>
+  <div class="mx-auto max-w-6xl space-y-8 px-6 md:px-0 pt-24 md:pt-32">
+    
+  <div class="max-w-7xl flex flex-col md:flex-row gap-0 md:gap-4 overflow-hidden">
+  
+  <div class="md:w-4/5 flex flex-col min-w-0 pb-12"> 
+    <DynamicBreadcrumb currentPageTitle={aboutData.title} />
+    
+    <h4
+      data-animate="fade-up"
+      class="text-xl font-medium text-balance text-telomere-800 py-4 md:pt-12 md:pb-8 break-words "
+    >
+      {aboutData.title}
+    </h4>
+
+    <h1
+      data-animate="fade-up"
+      data-animate-delay="200"
+      class="text-2xl md:max-w-4/5 text-pretty sm:text-3xl md:text-5xl text-white break-words overflow-wrap-anywhere hyphens-auto" 
+      
+    >
+      {aboutData.heading}
+    </h1>
+  </div>
+
+  <!-- Image (1/3 width) -->
+  <div 
+    data-animate="fade-left"
+    data-animate-delay="500"
+    class=" w-full md:w-1/5 flex-shrink-0 flex align-end" 
+  
+  >
+    
+  </div>
+</div>
+  </div>
+</section>
+
+  <section class="mx-auto max-w-6xl px-6 pt-18 pb-4 sm:px-6 mainservice bg-white ">
+    <div class="max-w-7xl">
+      <div class="mx-auto max-w-2xl lg:mx-0">
+        <h1
+          class="mx-auto text-3xl font-medium tracking-tight text-telomere-500 md:text-4xl md:leading-tight" >
+          <!-- class="text-balance text-2xl text-slate-800 sm:text-2xl md:text-3xl lg:text-4xl" -->
+        
+          {aboutData.sectionheading}
+        </h1>
+        <p
+          class="pt-4 pb-8 text-lg font-lg"
+        >
+          {aboutData.description}
+        </p>
+      </div>
+    </div>
+  </section>
+
+<section class="bg-white/50">
+<div class="tech-stack-container">
+    
+    {Object.entries(techStack).map(([category, subcategories]) => (
+      <TechStackBlock 
+        category={category} 
+        subcategories={subcategories} 
+      />
+    ))}
+  </div>
+
+</section>
+
+
+</BaseLayout>
+
+<style>
+  .tech-stack-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .tech-stack-container h1 {
+    font-size: 2.25rem;
+    margin-bottom: 2rem;
+    color: #1a1a1a;
+  }
+
+  .category-section {
+    margin-bottom: 3rem;
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .tech-stack-container h2 {
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+    
+    border-bottom: 2px solid #2563eb;
+    padding-bottom: 0.5rem;
+  }
+
+  .subcategory {
+    margin-bottom: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+    color: #4b5563;
+    font-weight: 600;
+  }
+
+  .tech-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .tech-list li {
+    padding: 0.5rem 0.75rem;
+    background: white;
+    border-radius: 4px;
+    border-left: 3px solid #2563eb;
+    font-size: 0.95rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .tech-list li:hover {
+    transform: translateX(4px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+  .tech-logo {
+    /* width: 40px;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; */
+    height: 40px;
+    transition: filter 0.2s;
+  }
+
+.tech-item:hover .tech-logo img {
+    filter: brightness(0) saturate(100%) invert(36%) sepia(96%) saturate(2495%) hue-rotate(213deg) brightness(98%) contrast(92%);
+  }
+  @media (max-width: 768px) {
+    .tech-stack-container {
+      padding: 1rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+    }
+
+    .tech-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

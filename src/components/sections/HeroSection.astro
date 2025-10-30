@@ -1,0 +1,29 @@
+---
+// import AnnouncementBanner from "@common/AnnouncementBanner.astro";
+import HeroContent from "@common/HeroContent.astro";
+const video =
+  "/data.mp4";
+
+---
+ <section class="hero-section hero relative bg-linear-to-b/oklch from-teal-200 via-transparent to-teal-100 bg-blend-screen rounded-b-[3rem] overflow-hidden" id="hero">
+
+  <div class="mx-auto max-w-6xl space-y-8 pb-12 pt-32 md:pt-48 ">
+
+    {/* Hero Content */}
+    <HeroContent />
+  </div>
+  <!-- Overlay with blend mode -->
+  <!-- <div class="absolute inset-0 z-0 overlay-gradient mix-blend-screen"></div>
+  <video
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="metadata"
+      poster="/poster.png"
+      class="absolute inset-0 h-full w-full object-cover -z-10"
+    >
+      <source src={video} type="video/mp4" />
+      Your browser does not support the video tag.
+    </video> -->
+</section>

@@ -1,0 +1,131 @@
+---
+import { twMerge } from "tailwind-merge";
+const { type = 'button', href, rel, target, variant, className, id, ...rest } = Astro.props;
+
+export interface Props {
+  type?: "button" | "submit" | "reset";
+  href?: string;
+  rel?: string;
+  target?: "_self" | "_blank" | "_parent" | "_top";
+  variant?: "primary" | "secondary" | "tertiary";
+  className?: string;
+  id?: string;
+  [key: string]: any; // Allow any additional props including data-*
+}
+
+/**
+ * Variants: Defines predefined styling options for the 'variant' prop.
+ * - primary: A solid teal button with white text and hover/active effects.
+ * - secondary: A bordered button with teal and slate accents with hover effects.
+ * - tertiary: A soft teal background with hover effects.
+
+ * to-teal-700 from-teal-800 bg-linear-to-tr/oklch transition-colors duration-300 hover:bg-linear-to-tl/oklch focus:bg-linear-to-tl/oklch border border-transparent text-white
+ */
+
+const variants = {
+  primary:
+    "shadow-md transition-shadow duration-300 hover:shadow-lg bg-telomere-500 hover:bg-telomere-600 focus:bg-telomere-600 text-white",
+  secondary:
+    "bg-teal-700 hover:border-teal-700 hover:bg-teal-800 border-teal-800 border-2 text-white  shadow-md transition-shadow duration-300 hover:shadow-lg",
+  tertiary: "text-telomere-600 bg-white hover:bg-telomere-400 hover:text-white shadow-md transition-shadow duration-300 hover:shadow-lg",
+};
+
+// Get the data-open-dialog attribute directly
+const dataOpenDialog = Astro.props['data-open-dialog'];
+const isModalTrigger = Boolean(dataOpenDialog);
+
+// If it's a modal trigger, render as button; otherwise render as link if href exists
+const Component = isModalTrigger ? 'button' : (href ? 'a' : 'button');
+
+// Build component props - for buttons, include all rest props (including data-*)
+let componentProps: any = {};
+
+if (Component === 'button') {
+  componentProps = {
+    type: type || 'button', // Ensure type defaults to 'button'
+    id,
+    ...rest // This includes all data-* attributes
+  };
+} else {
+  componentProps = {
+    href,
+    target,
+    rel,
+    id,
+    ...rest
+  };
+}
+
+---
+
+{
+  /*
+Button Component:
+This component dynamically renders either a `<button>` element or an `<a>` (link) element based on the provided `href` prop.
+
+ - If the `href` prop is provided, an `<a>` tag is rendered to allow navigation.
+ - If no `href` is provided, a `<button>` tag is rendered for performing actions and supports the `type` attribute (e.g., 'button', 'submit', or 'reset') to specify its behavior.
+
+ Both types of elements share a similar structure and styling logic, with customization through the `variant`, `className`, and `id` props.
+*/
+}
+
+{
+  href ? (
+    <a
+      id={id}
+      href={href}
+      rel={rel ? rel : undefined}
+      target={target ? target : undefined}
+      class={twMerge(
+        `rounded-xl px-6 py-2.5 text-center font-medium transition-colors duration-300 focus:outline-hidden ${variants[variant ?? "primary"]} ${className || ""}`,
+      )}
+    >
+      <slot />
+    </a>
+  ) : (
+    // <button
+    //   id={id}
+    //   type={type || "button"}
+    //   class={twMerge(
+    //     `rounded-full px-6 py-2.5 text-center font-medium transition-colors duration-300 focus:outline-hidden ${variants[variant ?? "primary"]} ${className || ""}`,
+    //   )}
+    // >
+    //   <slot />
+    // </button>
+    <Component 
+  // class={`btn btn-${variant} ${className}`}
+  class={twMerge(
+        `rounded-xl px-6 py-2.5 text-center font-medium transition-all duration-400 ease-in-out focus:outline-hidden ${variants[variant ?? "primary"]} ${className || ""}`,
+      )}
+  type={componentProps.type}
+  id={componentProps.id}
+  href={componentProps.href}
+  target={componentProps.target}
+  rel={componentProps.rel}
+  data-open-dialog={componentProps['data-open-dialog']}
+  data-source={componentProps['data-source']}
+>
+  <slot />
+</Component>
+  )
+}
+
+
+<script>
+  // Handle modal trigger buttons that also have href (for fallback)
+  document.addEventListener('DOMContentLoaded', function() {
+    const modalTriggerButtons = document.querySelectorAll('[data-open-dialog]');
+    
+    modalTriggerButtons.forEach(button => {
+      button.addEventListener('click', function(event) {
+        // If this button has data-open-dialog, prevent default navigation
+        const target = event.currentTarget as HTMLElement;
+        if (target && target.getAttribute('data-open-dialog')) {
+          event.preventDefault();
+          // The modal opening will be handled by the modal's own script
+        }
+      });
+    });
+  });
+</script>

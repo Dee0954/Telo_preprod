@@ -1,0 +1,33 @@
+---
+import BaseLayout from "@layout/BaseLayout.astro";
+import Hero from "@sections/HeroSection.astro";
+import CTA from "@sections/CTA.astro";
+// import Careers from "@sections/Careers.astro";
+import Testimonials from "@sections/Testimonials.astro";
+import ClientList from "@sections/ClientList.astro";
+import FeatureGrid from "@/components/sections/FeatureGrid.astro";
+import CaseStudy from "@/components/sections/CaseStudy.astro";
+---
+
+<BaseLayout>
+  <Hero />
+
+  <ClientList /> {/* About language */}
+
+  <FeatureGrid />
+  
+  <CaseStudy />
+
+  {/*<Testimonials />*/}
+
+  <CTA
+  title="Curious what high-ROI insights look like for your business?"
+  subTitle="Your data could be working harder — let’s discuss how."
+  primaryCTA={{
+    text: "Schedule a meeting",
+    dataOpenDialog: "#contact-modal",
+    dataSource: "homepage"
+  }}
+/>
+  
+</BaseLayout>

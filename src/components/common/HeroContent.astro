@@ -1,0 +1,39 @@
+---
+// import SplitText from '@common/SplitText.astro';
+import Button from "@ui/Button.astro";
+import TextType from '@common/TextType';
+const title = "AI you can trust, powered by people you can believe in";
+const subTitle =
+  "From startup MVPs to enterprise platforms, we craft AI-driven digital experiences that scale with purpose.";
+// const secondaryCTA = { text: "OUR EXPERTISE", href: "#" };
+const primaryCTA = { text: "Let's Begin", href: "#client" };
+---
+
+{/* Hero Content */}
+<div class="mx-4 pt-12 pb-3 select-none text-center md:text-left "> 
+  <h1 data-animate="fade-up"
+  class="w-[90%] md:w-[80%] lg:w-[60%] text-3xl md:text-6xl lg:text-7xl text-off-white text-balance md:h-[30vh] ">
+  <!-- {title} -->
+    <TextType 
+        client:load
+      text={[
+        "Future-ready platforms powered by data, cloud, and AI.", 
+        "AI-driven, cloud-powered, and built to accelerate your business.", 
+        "AI you can trust, powered by people you can believe in"
+        ]}
+      typingSpeed={96}
+      pauseDuration={1900}
+      showCursor={true}
+      cursorCharacter="|"
+    />
+  </h1> 
+
+</div>
+
+{/* CTA Buttons */}
+<div 
+data-animate="fade-up"
+  data-animate-delay="200"
+class="mx-4 pb-6 w-full max-w-96 gap-5 z-50 text-center md:text-left justify-center-safe md:justify-left ">
+  <a class="bg-white w-32 px-4 py-2 rounded-lg hover:bg-telomere-500 text-telomere-500 hover:text-white" href={primaryCTA.href} >{primaryCTA.text}</a>
+</div>

@@ -1,0 +1,229 @@
+---
+// ContactModal.astro (combined modal + contact form)
+// Props: { id }
+const { id = "contact-modal" } = Astro.props;
+---
+
+<dialog id={id} class="fixed inset-0 bg-bs-surface-0 m-auto z-50 p-6 md:p-12 rounded-xl w-full max-w-[95%] md:max-w-lg">
+  <div class="modal-content max-w-lg w-full p-6 relative">
+    <!-- Close button -->
+    <button 
+      class="absolute top-3 right-3 text-gray-400 hover:text-gray-600"
+      aria-label="Close modal"
+      onclick="this.closest('dialog').close()"
+    >
+      ✕
+    </button>
+
+    <!-- Modal Title -->
+    <h2 class="text-xl font-semibold mb-4">Get in Touch</h2>
+
+    <!-- Contact Form -->
+    <form 
+      name="contact"
+      class="contact-form space-y-4" 
+      method="POST" 
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+    >
+      <input type="hidden" name="form-name" value="contact" />
+
+      <div class="hidden">
+        <label>Don’t fill this out: <input name="bot-field" /></label>
+      </div>
+
+      <div>
+        <label for="contact-name" class="block text-sm mb-1">Name *</label>
+        <input 
+          type="text" id="contact-name" name="name" required
+          class="w-full p-3 border rounded-md"
+        />
+      </div>
+
+      <div>
+        <label for="contact-email" class="block text-sm mb-1">Email *</label>
+        <input 
+          type="email" id="contact-email" name="email" required
+          class="w-full p-3 border rounded-md"
+        />
+      </div>
+
+      <div>
+        <label for="contact-message" class="block text-sm mb-1">Message *</label>
+        <textarea 
+          id="contact-message" name="message" rows="4" required
+          class="w-full p-3 border rounded-md resize-vertical"
+        ></textarea>
+      </div>
+
+      <!-- Status messages -->
+      <p class="form-status text-sm mt-2 hidden"></p>
+
+      <!-- Buttons -->
+      <div class="flex gap-3 pt-2">
+        <button 
+          type="submit" 
+          class="submit-btn bs-btn form-input px-4 py-3 rounded-md hover:bg-gray-50"
+        >
+          <span class="btn-text">Send Message</span>
+          <span class="spinner hidden ml-2">⏳</span>
+        </button>
+      </div>
+    </form>
+ <!-- Success & Error Messages -->
+  <div id="form-messages" class="hidden mt-4 text-center"></div>
+  </div>
+</dialog>
+
+<dialog id={id} class="fixed inset-0 bg-bs-surface-0 m-auto z-50 p-6 md:p-12 rounded-xl w-full max-w-[95%] md:max-w-lg">
+  <div class="modal-content max-w-lg w-full p-6 relative">
+    <!-- Close button -->
+    <button 
+      class="absolute top-3 right-3 text-gray-400 hover:text-gray-600"
+      aria-label="Close modal"
+      onclick="this.closest('dialog').close()"
+    >
+      ✕
+    </button>
+
+  <form 
+      name="contact"
+      class="contact-form space-y-4" 
+      method="POST" 
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+    >
+    <input type="hidden" name="form-name" value="contact" />
+
+    <label class="block mb-2">
+      Name
+      <input type="text" name="name" required class="border p-2 w-full" />
+    </label>
+    <label class="block mb-2">
+      Email
+      <input type="email" name="email" required class="border p-2 w-full" />
+    </label>
+    <label class="block mb-4">
+      Message
+      <textarea name="message" required class="border p-2 w-full"></textarea>
+    </label>
+    <button 
+          type="submit" 
+          id="submit-btn"
+          class="submit-btn bs-btn form-input px-4 py-3 rounded-md hover:bg-gray-50"
+        >
+      <span id="btn-text">Send</span>
+      <span
+        id="btn-spinner"
+        class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"
+      ></span>
+    </button>
+  </form>
+
+  <div id="form-messages" class="hidden mt-4"></div>
+</dialog>
+
+<script is:inline>
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("contact-form");
+    const messages = document.getElementById("form-messages");
+    const modal = document.getElementById("contact-modal");
+    const submitBtn = document.getElementById("submit-btn");
+    const btnText = document.getElementById("btn-text");
+    const btnSpinner = document.getElementById("btn-spinner");
+
+    if (!form) return;
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      // 🔄 Show loading state
+      submitBtn.disabled = true;
+      btnText.textContent = "Sending...";
+      btnSpinner.classList.remove("hidden");
+
+      const formData = new FormData(form);
+      const encoded = new URLSearchParams(formData).toString();
+
+      try {
+        const response = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: encoded,
+        });
+
+        if (response.ok) {
+          form.classList.add("hidden");
+          messages.classList.remove("hidden");
+          messages.classList.add("text-green-600");
+          messages.textContent = "✅ Thanks! Your message has been sent.";
+
+          // ✅ Auto close modal after 3s
+          setTimeout(() => {
+            modal.close();
+            form.reset();
+            form.classList.remove("hidden");
+            messages.classList.add("hidden");
+            messages.textContent = "";
+
+            // Reset button
+            submitBtn.disabled = false;
+            btnText.textContent = "Send";
+            btnSpinner.classList.add("hidden");
+          }, 3000);
+        } else {
+          throw new Error("Form submission failed");
+        }
+      } catch (error) {
+        form.classList.add("hidden");
+        messages.classList.remove("hidden");
+        messages.classList.add("text-red-600");
+        messages.textContent =
+          "Oops! Something went wrong. Please try again.";
+
+        // Reset button
+        submitBtn.disabled = false;
+        btnText.textContent = "Send";
+        btnSpinner.classList.add("hidden");
+      }
+    });
+  });
+</script>
+<style>
+  .contact-modal::backdrop {
+    background: rgba(0,0,0,0.5);
+  }
+
+html:has(dialog[open]) {
+  overflow: hidden;
+  backdrop-filter: blur(0);
+  scrollbar-gutter: stable;
+}
+
+dialog[open]::backdrop {
+  backdrop-filter: blur(50px);
+}
+
+@keyframes scale-up {
+
+  to {
+    translate: 0 0;
+    scale: 1;
+  }
+
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  dialog {
+    translate: 0 2rem;
+    scale: .8
+  }
+
+  dialog[open] {
+    animation: scale-up forwards 1s;
+    animation-timing-function: var(--ease-bs-spring);
+  }
+
+}
+</style>

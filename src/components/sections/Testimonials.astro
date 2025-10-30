@@ -1,0 +1,44 @@
+---
+import TestimonialSliders from '@common/TestimonialSlider';
+// Content for the section title and subtitle
+const title = '<span class="text-telomere-600">Trusted</span> by Industry Leaders';
+const subTitle =
+  "TESTIMONIALS";
+---
+
+<section
+  class="mx-auto w-full px-0 py-10 sm:px-3 lg:px-0 md:pt-4 md:pb-14 lg:pb-20 lg:pt-2"
+>
+
+  <div
+    class="maintestimonial relative isolate bg-white overflow-hidden px-6 pt-16 shadow-xl sm:px-16 md:pt-24 lg:flex lg:gap-x-20 lg:p-12 "
+  >
+
+    {/* Section content for title, subtitle, and button */}
+
+    <div class="w-full py-12 px-4">
+      <div class="max-w-7xl mx-auto">
+        
+        
+        {/* Grid Layout: Intro Left, Carousel Right */}
+        <div class="grid grid-cols-1 lg:grid-cols-10 gap-4 lg:gap-8 items-center">
+          
+          {/* Left Side - Intro Section */}
+          <div class="self-start col-span-full">
+            <p class="text-telomere-600 text-sm font-medium tracking-wide uppercase my-6">
+              {subTitle}
+            </p>
+            <h1
+            data-animate="fade-up"
+  data-animate-delay="200"
+   class="md:w-5xl text-3xl font-medium tracking-tight text-balance md:text-pretty text-telomere-500 md:text-5xl md:leading-tight ">
+              <Fragment set:html={title} />
+            </h1>
+          </div>
+
+          {/* testimonials - Carousel Section */}
+            <TestimonialSliders client:load />
+        </div>
+      </div>
+    </div>
+</section>

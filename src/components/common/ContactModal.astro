@@ -1,0 +1,336 @@
+---
+// ContactModal.astro - Off-canvas modal with Netlify form handling
+import X from '@images/icon-x.svg'
+---
+
+<!-- Backdrop - Fixed positioning and higher z-index -->
+<div 
+  id="modal-backdrop" 
+  class="fixed inset-0 bg-telomere-500/50 z-[-1] opacity-0 transition-opacity duration-300 ease-in-out"
+  data-backdrop
+></div>
+
+<!-- Off-canvas Modal -->
+<dialog 
+  id="contact-modal" 
+  class="fixed top-0 right-0 left-auto h-full bg-bs-surface-0 z-[9999] p-6 md:p-12 rounded-l-xl w-[95%] md:w-[80%] lg:w-[50%] transform translate-x-full transition-transform duration-300 ease-in-out m-0 border-0 shadow-2xl"
+>
+  <!-- Form -->
+  <form 
+    id="demo-form"
+    name="services"
+    class="flex gap-6 flex-col h-full overflow-y-auto" 
+    method="POST"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+  >
+    <input type="hidden" name="form-name" value="services" />
+    <input type="hidden" id="subject-field" name="subject" value="" />
+    
+    <!-- Hidden honeypot field -->
+    <div class="hidden">
+      <label>Don't fill this out: <input name="bot-field" /></label>
+    </div>
+
+    <!-- Header -->
+    <h2 id="modal-title" class="text-4xl tracking-tight text-telomere-600 flex justify-between items-center gap-4">
+      <span id="modal-title-text">Contact Us</span>
+      <button 
+        type="button" 
+        id="close-modal-btn"
+        aria-label="Close"
+        class="bs-btn rounded-full !p-0 flex items-center justify-center h-10 w-10 shrink-0"
+      >
+        <X class="scale-75 opacity-75" width="32" height="32" />
+      </button>
+    </h2>
+
+    <!-- Content -->
+    <div class="flex flex-col gap-8">
+      <!-- Dynamic Intro Content -->
+      <div id="modal-description" class="bs-body-text mb-3"></div>
+
+      <div data-role="fields" class="flex flex-col gap-6">
+        <!-- Form inputs -->
+        <label class="sr-only" for="name">Name</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          required
+          class="form-input border-0 border-b border-telomere-600 rounded-none focus:border-b focus:ring-0 px-4 pt-3 pb-0 text-slate-900"
+          placeholder="Your name"
+        />
+
+        <label class="sr-only" for="company">Company</label>
+        <input
+          id="company"
+          name="company"
+          type="text"
+          class="form-input border-0 border-b border-telomere-600 rounded-none focus:border-b focus:ring-0 px-4 pt-3 pb-0 text-slate-900"
+          placeholder="Your company"
+        />
+
+        <label class="sr-only" for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          class="form-input border-0 border-b border-telomere-600 rounded-none focus:border-b focus:ring-0 px-4 pt-3 pb-0 text-slate-900"
+          placeholder="Your email"
+        />
+      </div>
+      
+      <!-- Submit -->
+      <button 
+        type="submit" 
+        id="submit-btn"
+        class="bs-btn form-input px-4 py-3"
+        data-role="submit"
+      >
+        <span data-role="btn-text" id="btn-text">Send Message</span>
+        <span data-role="btn-spinner" id="btn-spinner" class="hidden ml-2">⏳</span>
+      </button>
+    </div>
+  </form>
+  
+  <!-- Success & Error Messages -->
+  <div 
+    data-role="messages" 
+    id="form-messages" 
+    class="hidden p-4 rounded-lg mt-4 text-center font-medium transition-all"
+  ></div>
+</dialog>
+
+<script is:inline>
+  // Modal content configurations
+  const modalConfigs = {
+    'contact': {
+      title: 'Contact Us',
+      description: '<p>Have a question or want to work together? Fill out the form below and we\'ll get back to you as soon as possible.</p>',
+      cta: 'Send Message',
+      subject: 'Contact Form Inquiry'
+    },
+    'meeting': {
+      title: 'Schedule a Meeting',
+      description: '<p>Let\'s discuss your project! Share your details below and we\'ll schedule a convenient time to meet.</p>',
+      cta: 'Request Meeting',
+      subject: 'Meeting Request'
+    },
+    'demo': {
+      title: 'Request a Demo',
+      description: '<p>Interested in seeing our product in action? Fill out the form and we\'ll arrange a personalized demo for you.</p>',
+      cta: 'Schedule Demo',
+      subject: 'Demo Request'
+    }
+  };
+
+  // Open modal function - ALWAYS get fresh DOM elements
+  function openModal(configType) {
+    // Get fresh references to modal elements every time
+    const modal = document.getElementById('contact-modal');
+    const backdrop = document.querySelector('[data-backdrop]');
+    const subjectField = document.getElementById('subject-field');
+    const modalTitleText = document.getElementById('modal-title-text');
+    const modalDescription = document.getElementById('modal-description');
+    const messagesDiv = document.getElementById('form-messages');
+    const btnText = document.getElementById('btn-text');
+
+    // Check if modal exists
+    if (!modal) {
+      console.error('Modal element not found in DOM');
+      return;
+    }
+
+    const config = modalConfigs[configType] || modalConfigs['contact'];
+    
+    // Set dynamic content
+    if (modalTitleText) modalTitleText.textContent = config.title;
+    if (modalDescription) modalDescription.innerHTML = config.description;
+    if (btnText) btnText.textContent = config.cta;
+    if (subjectField) subjectField.value = config.subject;
+
+    // Reset form and messages
+    const form = document.getElementById('demo-form');
+    form?.reset();
+    if (messagesDiv) {
+      messagesDiv.classList.add('hidden');
+      messagesDiv.textContent = '';
+    }
+
+    // Show modal with animation
+    modal.showModal();
+    if (backdrop) {
+      backdrop.classList.remove('pointer-events-none');
+    }
+    
+    // Trigger animation after modal is shown
+    requestAnimationFrame(() => {
+      modal.classList.remove('translate-x-full');
+      if (backdrop) {
+        backdrop.classList.remove('opacity-0');
+      }
+    });
+  }
+
+  // Close modal function - also get fresh references
+  function closeModal() {
+    const modal = document.getElementById('contact-modal');
+    const backdrop = document.querySelector('[data-backdrop]');
+    
+    if (modal) {
+      modal.classList.add('translate-x-full');
+    }
+    if (backdrop) {
+      backdrop.classList.add('opacity-0');
+    }
+    
+    setTimeout(() => {
+      if (modal) {
+        modal.close();
+      }
+      if (backdrop) {
+        backdrop.classList.add('pointer-events-none');
+      }
+    }, 300);
+  }
+
+  // Listen for button clicks to open modal - uses event delegation
+  document.addEventListener('click', (e) => {
+    const button = e.target.closest('[data-open-dialog="contact-modal"]');
+    
+    if (button) {
+      e.preventDefault();
+      
+      // Look for data-modal-type on parent wrapper
+      const wrapper = button.closest('[data-modal-type]');
+      const modalType = wrapper?.getAttribute('data-modal-type') || 'contact';
+      
+      openModal(modalType);
+    }
+  });
+
+  // Close button click - get fresh reference each time
+  document.addEventListener('click', (e) => {
+    if (e.target.id === 'close-modal-btn' || e.target.closest('#close-modal-btn')) {
+      closeModal();
+    }
+  });
+
+  // Backdrop click to close
+  document.addEventListener('click', (e) => {
+    if (e.target.hasAttribute('data-backdrop')) {
+      closeModal();
+    }
+  });
+
+  // ESC key to close
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const modal = document.getElementById('contact-modal');
+      if (modal && modal.open) {
+        e.preventDefault();
+        closeModal();
+      }
+    }
+  });
+
+  // Form submission handling
+  document.addEventListener('submit', async (e) => {
+    if (e.target.id === 'demo-form') {
+      e.preventDefault();
+      
+      // Get fresh references for form elements
+      const form = e.target;
+      const submitBtn = document.getElementById('submit-btn');
+      const btnText = document.getElementById('btn-text');
+      const btnSpinner = document.getElementById('btn-spinner');
+      const messagesDiv = document.getElementById('form-messages');
+
+      // Show loading state
+      if (submitBtn) submitBtn.disabled = true;
+      if (btnText) btnText.classList.add('hidden');
+      if (btnSpinner) btnSpinner.classList.remove('hidden');
+      if (messagesDiv) {
+        messagesDiv.classList.add('hidden');
+        messagesDiv.textContent = '';
+      }
+
+      try {
+        const formData = new FormData(form);
+        
+        const response = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(formData).toString()
+        });
+
+        if (response.ok) {
+          // Success
+          if (messagesDiv) {
+            messagesDiv.textContent = '✅ Thank you! Your message has been sent successfully.';
+            messagesDiv.classList.remove('hidden', 'bg-red-100', 'text-red-700');
+            messagesDiv.classList.add('bg-green-100', 'text-green-700');
+          }
+          form.reset();
+          
+          // Close modal after 2 seconds
+          setTimeout(() => {
+            closeModal();
+          }, 2000);
+        } else {
+          throw new Error('Form submission failed');
+        }
+      } catch (error) {
+        // Error
+        if (messagesDiv) {
+          messagesDiv.textContent = '❌ Oops! Something went wrong. Please try again.';
+          messagesDiv.classList.remove('hidden', 'bg-green-100', 'text-green-700');
+          messagesDiv.classList.add('bg-red-100', 'text-red-700');
+        }
+      } finally {
+        // Reset button state
+        if (submitBtn) submitBtn.disabled = false;
+        if (btnText) btnText.classList.remove('hidden');
+        if (btnSpinner) btnSpinner.classList.add('hidden');
+      }
+    }
+  });
+
+  // Reinitialize modal on Astro navigation (extra safety)
+  document.addEventListener('astro:page-load', () => {
+    console.log('ContactModal: Astro page navigation detected');
+    // No need to reattach event listeners since we use event delegation
+    // This is just for debugging
+  });
+
+  console.log('ContactModal script loaded successfully');
+</script>
+
+<style>
+  dialog {
+    max-height: 100vh;
+    max-width: none;
+  }
+
+  dialog::backdrop {
+    background: rgba(3, 4, 94, 0.5);
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+    backdrop-filter: blur(0);
+    scrollbar-gutter: stable;
+  }
+
+  dialog[open]::backdrop {
+    backdrop-filter: blur(50px);
+  }
+  @media (max-width: 768px) {
+    dialog {
+      max-width: 100%;
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 45.9 49.4">
+  <!-- Generator: Adobe Illustrator 29.8.0, SVG Export Plug-In . SVG Version: 2.1.1 Build 160)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: url(#linear-gradient1);
+      }
+
+      .st1 {
+        fill: url(#linear-gradient);
+      }
+
+      .st1, .st2 {
+        fill-rule: evenodd;
+      }
+
+      .st2 {
+        fill: url(#linear-gradient2);
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="884.1" y1="-1128" x2="867.4" y2="-1061.2" gradientTransform="translate(-406.6 -529.3) scale(.5 -.5)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#712575"/>
+      <stop offset="0" stop-color="#9a2884"/>
+      <stop offset=".2" stop-color="#bf2c92"/>
+      <stop offset=".3" stop-color="#da2e9c"/>
+      <stop offset=".3" stop-color="#eb30a2"/>
+      <stop offset=".4" stop-color="#f131a5"/>
+      <stop offset=".5" stop-color="#ec30a3"/>
+      <stop offset=".6" stop-color="#df2f9e"/>
+      <stop offset=".7" stop-color="#c92d96"/>
+      <stop offset=".8" stop-color="#aa2a8a"/>
+      <stop offset=".9" stop-color="#83267c"/>
+      <stop offset="1" stop-color="#712575"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient1" x1="890.4" y1="-1060" x2="890.4" y2="-1154.3" gradientTransform="translate(-406.6 -529.3) scale(.5 -.5)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#da7ed0"/>
+      <stop offset="0" stop-color="#b17bd5"/>
+      <stop offset=".2" stop-color="#8778db"/>
+      <stop offset=".3" stop-color="#6276e1"/>
+      <stop offset=".4" stop-color="#4574e5"/>
+      <stop offset=".5" stop-color="#2e72e8"/>
+      <stop offset=".7" stop-color="#1d71eb"/>
+      <stop offset=".8" stop-color="#1471ec"/>
+      <stop offset="1" stop-color="#1171ed"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient2" x1="884.8" y1="-1062.2" x2="822.3" y2="-1162.3" gradientTransform="translate(-406.6 -529.3) scale(.5 -.5)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#da7ed0"/>
+      <stop offset="0" stop-color="#b77bd4"/>
+      <stop offset=".1" stop-color="#9079da"/>
+      <stop offset=".2" stop-color="#6e77df"/>
+      <stop offset=".2" stop-color="#5175e3"/>
+      <stop offset=".3" stop-color="#3973e7"/>
+      <stop offset=".4" stop-color="#2772e9"/>
+      <stop offset=".5" stop-color="#1a71eb"/>
+      <stop offset=".7" stop-color="#1371ec"/>
+      <stop offset="1" stop-color="#1171ed"/>
+    </linearGradient>
+  </defs>
+  <path class="st1" d="M31.4,0C32.8,0,34.1,1.1,34.6,2.7c.5,1.6,3.2,11.5,3.2,11.5v19.7h-9.9L28.1,0h3.3Z"/>
+  <path class="st0" d="M45.9,15.4c0-.7-.6-1.2-1.2-1.2h-5.8c-4.1,0-7.4,3.3-7.4,7.4v12.3h7.1c4.1,0,7.4-3.3,7.4-7.4v-11.1Z"/>
+  <path class="st2" d="M31.4,0c-1.1,0-2,.9-2,2,0,0,0,0,0,0l-.2,37.5c0,5.5-4.4,9.9-9.9,9.9H1.2c-.7,0-1.2-.5-1.2-1.2,0-.1,0-.3,0-.4L14.5,6.6C15.9,2.7,19.6,0,23.8,0h7.6,0Z"/>
+</svg>

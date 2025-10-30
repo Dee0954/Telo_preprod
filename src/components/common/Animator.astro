@@ -1,0 +1,103 @@
+---
+// components/Animator.astro
+export interface Props {
+  animation?: 'fade-up' | 'fade-down' | 'fade-left' | 'fade-right' | 'fade-in' | 'zoom-in' | 'zoom-out';
+  delay?: number;
+  duration?: number;
+  threshold?: number;
+  once?: boolean;
+}
+
+const { 
+  animation = 'fade-up', 
+  delay = 0, 
+  duration = 800,
+  threshold = 0.1,
+  once = true
+} = Astro.props;
+---
+
+<div 
+  data-animate={animation}
+  data-delay={delay}
+  data-duration={duration}
+  data-once={once}
+  class="animate-element opacity-0"
+>
+  <slot />
+</div>
+
+<script is:inline>
+// Self-contained animation system
+(function() {
+  'use strict';
+  
+  // Only initialize once
+  if (window.animatorInitialized) return;
+  window.animatorInitialized = true;
+  
+  const animationConfig = {
+    'fade-up': { transform: 'translateY(30px)', reset: 'translateY(0)' },
+    'fade-down': { transform: 'translateY(-30px)', reset: 'translateY(0)' },
+    'fade-left': { transform: 'translateX(30px)', reset: 'translateX(0)' },
+    'fade-right': { transform: 'translateX(-30px)', reset: 'translateX(0)' },
+    'fade-in': { transform: 'scale(0.95)', reset: 'scale(1)' },
+    'zoom-in': { transform: 'scale(0.8)', reset: 'scale(1)' },
+    'zoom-out': { transform: 'scale(1.2)', reset: 'scale(1)' }
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const animationType = el.getAttribute('data-animate') || 'fade-up';
+        const delay = parseInt(el.getAttribute('data-delay')) || 0;
+        const duration = parseInt(el.getAttribute('data-duration')) || 800;
+        const once = el.getAttribute('data-once') !== 'false';
+        const config = animationConfig[animationType] || animationConfig['fade-up'];
+        
+        // Set transition
+        el.style.transition = `all ${duration}ms ease-out`;
+        
+        // Animate after delay
+        setTimeout(() => {
+          el.style.opacity = '1';
+          el.style.transform = config.reset;
+        }, delay);
+        
+        // Unobserve if once
+        if (once) {
+          observer.unobserve(el);
+        }
+      }
+    });
+  }, { threshold: threshold });
+
+  // Initialize existing elements
+  function initializeElements() {
+    document.querySelectorAll('[data-animate]').forEach(el => {
+      const animationType = el.getAttribute('data-animate') || 'fade-up';
+      const config = animationConfig[animationType] || animationConfig['fade-up'];
+      
+      // Set initial state
+      el.style.opacity = '0';
+      el.style.transform = config.transform;
+      el.style.transition = `all ${parseInt(el.getAttribute('data-duration')) || 800}ms ease-out`;
+      
+      observer.observe(el);
+    });
+  }
+
+  // Initialize when ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeElements);
+  } else {
+    initializeElements();
+  }
+
+  // Handle Astro navigation
+  document.addEventListener('astro:page-load', () => {
+    setTimeout(initializeElements, 100);
+  });
+})();
+</script>

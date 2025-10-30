@@ -1,0 +1,37 @@
+[
+  {
+    "image": "/images/clients/logo3.png",
+    "title": "TuneCore",
+    "description": "Orchestrated critical royalty workflows, <span class='font-semibold'>resolving 741M error records</span> and <span class='font-semibold'>unlocking $1.5M</span> in artist payouts",
+
+    "color": "from-purple-500 to-pink-500"
+  },
+  {
+    "image": "/images/clients/logo5.png",
+    "title": "Cava",
+    "description": "Delivered an end-to-end reporting overhaul, empowering store managers with real-time insights.",
+    "highlightedParts": [],
+    "color": "from-purple-500 to-pink-500"
+  },
+  {
+    "image": "/images/clients/logo-appian.svg",
+    "title": "Appian",
+    "description": "Embedded data and reporting teams, doubling client footprint through proven performance.",
+    "highlightedParts": [],
+    "color": "from-blue-500 to-cyan-500"
+  },
+  {
+    "image": "/images/clients/logo2.png",
+    "title": "FAA & USDA",
+    "description": "Advanced data, analytics, and cloud infrastructure initiatives with multi-year extensions.",
+    "highlightedParts": [],
+    "color": "from-green-500 to-emerald-500"
+  },
+  {
+    "image": "/images/clients/logo6.png",
+    "title": "Holocaust Museum",
+    "description": "Supported rapid kiosk design, cloud infrastructure, and Tableau staff training.",
+    "highlightedParts": [],
+    "color": "from-yellow-500 to-orange-500"
+  }
+]

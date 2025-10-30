@@ -1,0 +1,45 @@
+---
+import Button from "@ui/Button.astro";
+
+// Content for the section title and subtitle
+const title =
+  'Build Your Career with Us';
+const subTitle =
+  "Advance your career with a team that values innovation and expertise. Connect with us on LinkedIn to explore how your skills can make an impact.";
+
+// Call-to-action configuration for the primary button
+const primaryCTA = { text: "Reach out", href: "mailto:careers@intuivotech.com" };
+//https://www.linkedin.com/company/intuivotech/jobs/
+---
+
+<section
+  class="mx-auto w-full bg-teal-100 p-4 sm:px-6 md:py-6 lg:px-8 lg:py-12" id="careers"
+>
+  <div class="max-w-6xl mx-auto px-6 md:px-24 py-8">
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 lg:gap-6 items-left">
+        <div class="text-center lg:text-left col-span-3">
+            <h3
+              class="text-balance text-2xl text-teal-900 tracking-tight sm:text-4xl "
+            >
+              <Fragment set:html={title} />
+            </h3>
+        
+            <p class="text-lg mt-5 text-balance text-slate-600">
+              {subTitle}
+            </p>
+
+        </div>
+        <div class="text-center md:text-left  col-span-1 items-right">
+        <Button
+           href={primaryCTA.href}
+           variant="secondary"
+           target="_blank"
+           className="mt-7 inline-flex border-none px-3.5!">{primaryCTA.text}</Button
+         >
+        </div>
+    </div>
+      
+  </div>
+
+</section>

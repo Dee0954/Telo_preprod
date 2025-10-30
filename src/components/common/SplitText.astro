@@ -1,0 +1,240 @@
+---
+// src/components/SplitText.astro
+export interface Props {
+  text: string;
+  tag?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span' | 'div';
+  class?: string;
+  splitBy?: 'chars' | 'words' | 'lines';
+  animationType?: 'fadeUp' | 'slideIn' | 'bounce' | 'rotate' | 'wave' | 'typewriter';
+  delay?: number;
+  maxChars?: number; // Auto-switch to words if text is too long
+  stagger?: boolean; // Whether to stagger animations
+  duration?: number;
+}
+
+const { 
+  text, 
+  tag: Tag = 'p', 
+  class: className = '', 
+  splitBy = 'chars',
+  animationType = 'fadeUp',
+  delay = 30,
+  maxChars = 100, // Switch to word-splitting for long text
+  stagger = true,
+  duration = 600
+} = Astro.props;
+
+// Auto-determine split method based on text length
+const shouldSplitByWords = text.length > maxChars && splitBy === 'chars';
+const finalSplitBy = shouldSplitByWords ? 'words' : splitBy;
+
+const uniqueId = `split-${Math.random().toString(36).substr(2, 9)}`;
+---
+
+<Tag 
+  class={`${className} split-text`} 
+  data-splitting 
+  data-animation={animationType}
+  data-delay={delay}
+  data-split-by={finalSplitBy}
+  data-stagger={stagger}
+  data-duration={duration}
+  id={uniqueId}
+>
+  {text}
+</Tag>
+
+<script>
+  // @ts-ignore if no type declarations for splitting
+  import Splitting from 'splitting';
+
+  document.addEventListener('DOMContentLoaded', initSplitText);
+  document.addEventListener('astro:page-load', initSplitText);
+
+  function initSplitText() {
+    const splitElements = document.querySelectorAll('.split-text[data-splitting]');
+
+    splitElements.forEach(el => {
+      const element = el as HTMLElement;
+
+      const animationType = element.getAttribute('data-animation') || 'fadeUp';
+      const delayAttr = element.getAttribute('data-delay');
+      const delay = delayAttr ? parseInt(delayAttr) : 30;
+
+      const splitBy = element.getAttribute('data-split-by') || 'chars';
+      const stagger = element.getAttribute('data-stagger') === 'true';
+
+      const durationAttr = element.getAttribute('data-duration');
+      const duration = durationAttr ? parseInt(durationAttr) : 600;
+
+      Splitting({
+        target: element,
+        by: splitBy
+      });
+
+      const selector = splitBy === 'words' ? '.word' : '.char';
+      const items = element.querySelectorAll(selector);
+
+      items.forEach((el, index) => {
+        const item = el as HTMLElement;
+        item.style.animationDuration = `${duration}ms`;
+        item.style.animationFillMode = 'both';
+
+        if (stagger) {
+          item.style.animationDelay = `${delay * index}ms`;
+        }
+
+        item.classList.add(`animate-${animationType}`);
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-active');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      observer.observe(element);
+    });
+  }
+</script>
+
+<style>
+  .split-text .char,
+  .split-text .word {
+    display: inline-block;
+    animation-fill-mode: both;
+    animation-play-state: paused;
+  }
+  
+  .split-text.animate-active .char,
+  .split-text.animate-active .word {
+    animation-play-state: running;
+  }
+  
+  /* Character-based animations */
+  .animate-fadeUp {
+    animation-name: fadeUp;
+    animation-timing-function: ease-out;
+  }
+  
+  .animate-slideIn {
+    animation-name: slideIn;
+    animation-timing-function: ease-out;
+  }
+  
+  .animate-bounce {
+    animation-name: bounceIn;
+    animation-timing-function: ease-out;
+  }
+  
+  .animate-rotate {
+    animation-name: rotateIn;
+    animation-timing-function: ease-out;
+  }
+  
+  .animate-wave {
+    animation-name: wave;
+    animation-timing-function: ease-in-out;
+  }
+  
+  .animate-typewriter {
+    animation-name: typewriter;
+    animation-timing-function: steps(1, end);
+  }
+  
+  /* Keyframes */
+  @keyframes fadeUp {
+    from { 
+      opacity: 0; 
+      transform: translateY(20px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+  
+  @keyframes slideIn {
+    from { 
+      opacity: 0; 
+      transform: translateX(-30px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateX(0); 
+    }
+  }
+  
+  @keyframes bounceIn {
+    0% { 
+      opacity: 0; 
+      transform: scale(0.3); 
+    }
+    50% { 
+      opacity: 1; 
+      transform: scale(1.05); 
+    }
+    100% { 
+      opacity: 1; 
+      transform: scale(1); 
+    }
+  }
+  
+  @keyframes rotateIn {
+    from { 
+      opacity: 0; 
+      transform: rotate(-180deg) scale(0.8); 
+    }
+    to { 
+      opacity: 1; 
+      transform: rotate(0deg) scale(1); 
+    }
+  }
+  
+  @keyframes wave {
+    0%, 100% { 
+      transform: translateY(0); 
+    }
+    50% { 
+      transform: translateY(-10px); 
+    }
+  }
+  
+  @keyframes typewriter {
+    from { 
+      opacity: 0;
+    }
+    to { 
+      opacity: 1;
+    }
+  }
+  
+  /* Word-specific styles */
+  .split-text .word {
+    margin-right: 0.25rem;
+    white-space: nowrap;
+  }
+  
+  /* Reduce motion for accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    .split-text .char,
+    .split-text .word {
+      animation-duration: 0.1s !important;
+      animation-delay: 0s !important;
+    }
+  }
+  
+  /* Performance optimizations */
+  .split-text {
+    will-change: transform;
+  }
+  
+  .split-text .char,
+  .split-text .word {
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+</style>

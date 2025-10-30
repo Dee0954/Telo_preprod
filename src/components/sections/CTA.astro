@@ -1,0 +1,55 @@
+---
+import Button from "@ui/Button.astro";
+
+const {
+  title = "Default CTA title",
+  subTitle = "Default subtitle goes here.",
+  primaryCTA = { text: "Click me", dataOpenDialog: "", dataSource: "" },
+} = Astro.props;
+---
+
+<section
+  class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 md:py-14 lg:px-8 lg:py-20"
+  id="contact"
+>
+  <div
+    class="flex flex-col md:flex-row md:justify-evenly gap-8 mx-auto mx-4 pt-12 pb-3 select-none text-left px-8 lg:px-12"
+  >
+    <div class="space-y-6">
+      <h2
+        data-animate="fade-right"
+        class="text-pretty text-4xl text-teal-800 sm:text-5xl tracking-tight font-medium"
+      >
+        <Fragment set:html={title} />
+      </h2>
+      <p
+      data-animate="fade-right" 
+      class="text-pretty text-2xl">
+        <Fragment set:html={subTitle} />
+      </p>
+    </div>
+
+    <div data-animate="fade-left" class="content-center">
+      <!-- <Button
+        variant="primary"
+        className="inline-flex text-nowrap border-none py-2!"
+        data-open-dialog={primaryCTA.dataOpenDialog}
+        data-source={primaryCTA.dataSource}
+      >
+        {primaryCTA.text}
+      </Button> -->
+
+      <div data-modal-type="meeting">
+  <Button
+    as="button"
+    type="button"
+    variant="primary"
+    className="text-base inline-flex text-nowrap border-none py-2 transition-all duration-400 ease-in-out"
+    data-open-dialog="contact-modal"
+  >
+    Schedule Meeting
+  </Button>
+</div>
+    </div>
+  </div>
+</section>

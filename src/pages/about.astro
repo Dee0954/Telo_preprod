@@ -1,0 +1,399 @@
+---
+import BaseLayout from "@layout/BaseLayout.astro";
+import type { WithContext, Thing } from "schema-dts";
+import CTA from "@sections/CTA.astro";
+import DynamicBreadcrumb from "@common/DynamicBreadcrumb.astro";
+import Threads from "@/components/Threads"
+// import ButtonBanner from "@common/ButtonBanner.astro"
+import HowWeWork from '@sections/AboutHowWork.astro';
+import WhoweAre from '@sections/AboutWhoweAre.astro';
+
+// Data describing the "About" section content
+const aboutData = {
+  bcrumb: "Telomere",
+  title: "About Telomere",
+  heading: "Our Passion is Data Transformation, with a focus on Cloud and Analytics Services",
+  subheading: "What we do",
+  focus: "What sets Telomere apart",
+  mission: "Our Story:",
+  desctitle: 'Our StoryTelomere Consulting was founded in 2021 with a simple idea: organizations should be able to move at startup speed while executing with enterprise discipline. What began as a founder-led vision has grown into a consulting partner that delivers technology outcomes for startups, enterprises, and government agencies alike. ',
+  description:
+    'From scaling early-stage companies to embedding within Fortune 100 projects, our journey has always been about solving complex challenges with clarity, efficiency, and measurable impact.',
+  statistics: [
+{
+label: "Successful Projects",
+value: "47+"
+},
+{
+label: "Industry Sectors Supported",
+value: "8"
+},
+// {
+// label: "Senior Executive Engagement",
+// value: "3"
+// },
+{
+label: "Music Catalog Distributed",
+value: "25000"
+},
+{
+label: "AI Products Launched",
+value: "4"
+},
+{
+label: "C-Suite Clients on Advisory",
+value: "8"
+},
+{
+label: "Royalty Processed by Managed System",
+value: "$3B"
+}
+]
+  // [
+  //   {
+  //     label: "Industry Sectors Served",
+  //     value: "15+",
+  //   },
+  //   {
+  //     label: "Data Points Processed",
+  //     value: "Billions",
+  //   },
+  //   {
+  //     label: "Custom Reports Generated",
+  //     value: "500,000+",
+  //   },
+  // ],
+};
+
+
+
+// Data describing the expertise section
+const expertiseData = {
+  title: "Why Telomere",
+  expertise: [
+{
+  title: "",
+  description: "Startup agility + Enterprise rigor",
+},
+{
+  title: "",
+  description: "Proven impact across industries",
+},
+{
+  title: "",
+  description: "Global delivery with U.S. leadership",
+},
+{
+  title: "",
+  description: "AI-first innovation mindset",
+},
+{
+  title: "",
+  description: "Business outcomes over code",
+},
+  ],
+};
+
+// SEO metadata for the page
+const seo = {
+  title: "About Telomere LLC",
+  description: "Learn more about Telomere Consulting LLC, the analytics platform that transforms your Excel data with advanced insights and predictive models.",
+};
+
+// Schema.org metadata for SEO
+const schema: WithContext<Thing> = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "inLanguage": "en-US",
+  "@id": Astro.url.href,
+  "url": Astro.url.href,
+  "name": "About Telomere LLC",
+  "description": "Get to know Telomere Consulting LLC, the powerful analytics platform for Excel that enables businesses to make data-driven decisions quickly with no coding required.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "url": `${Astro.site}`,
+    "name": "Telomere LLC",
+    "description": "Telomere Consulting LLC provides advanced analytics for Excel to help businesses unlock actionable insights quickly with no coding required."
+  }
+};
+---
+
+<BaseLayout seo={seo} schema={schema}>
+
+<section class="servhero relative rounded-b-[3rem] overflow-hidden">
+  <div class="w-full h-[40vh] absolute top-0 right-0 z-0 mix-blend-soft-light">
+  <Threads client:load className="w-full h-full" enableMouseInteraction />
+  </div>
+  <div class="mx-auto max-w-6xl space-y-8 px-6 md:px-0 pt-24 md:pt-32">
+    
+  <div class="max-w-7xl flex flex-col md:flex-row gap-0 md:gap-4 overflow-hidden">
+  
+  <div class="md:w-4/5 flex flex-col min-w-0 pb-12"> 
+    <DynamicBreadcrumb currentPageTitle={aboutData.bcrumb} />
+    
+    <h4
+      data-animate="fade-up"
+      class="text-xl font-medium text-balance text-telomere-800 py-4 md:pt-12 md:pb-8 break-words "
+    >
+      {aboutData.title}
+    </h4>
+
+    <h1
+      data-animate="fade-up"
+      data-delay="200"
+      class="text-2xl md:max-w-4/5 text-pretty sm:text-3xl md:text-5xl text-white break-words overflow-wrap-anywhere hyphens-auto" 
+      
+    >
+      {aboutData.heading}
+    </h1>
+
+    <p
+      data-animate="fade-up"
+      data-delay="400"
+      class="mt-8 text-md font-light text-pretty sm:text-xl/8 text-white break-words"
+    >
+     
+    </p>
+  </div>
+
+  <!-- Image (1/3 width) -->
+  <div 
+    data-animate="fade-left"
+    data-delay="500"
+    class=" w-full md:w-1/5 flex-shrink-0 flex align-end" 
+  
+  >
+    
+  </div>
+</div>
+  </div>
+</section>
+
+<!-- our Story -->
+<section class="mx-auto max-w-[85rem] px-4 py-14 sm:px-6 md:py-10 lg:px-8 lg:py-8">  
+  {/* our story section */}
+
+  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 md:pb-2 lg:px-12 lg:pb-2 backdrop-filter backdrop-blur-xs grid grid-cols-1 lg:grid-cols-2 gap-8 items-end">
+    
+    <div 
+    data-animate="fade-up" data--duration="1000" data--delay="500"
+    class="flex flex-col w-full mx-auto text-left ">
+      <p class="text-sm font-medium tracking-wide uppercase my-6">
+            Our Story:
+          </p>
+          <p class="pt-0 pb-4 text-lg text-balance">
+            Telomere Consulting was founded in 2021 with a simple idea:<b class="font-semibold text-telomere-500"> organizations should be able to move at startup speed while executing with enterprise discipline. </b>
+          </p>
+          <p class="pt-0 pb-8 text-lg text-balance">
+            What began as a founder-led vision has grown into a consulting partner that <b class="font-semibold text-telomere-500">delivers technology outcomes for startups, enterprises, and government agencies</b> alike.
+          </p>
+    </div>
+    <div class="mx-auto text-left w-full ">
+    
+      <h3 
+      data-animate="fade-up" data--duration="1000" data--delay="1500"
+      class="font-medium text-balance text-xl text-telomere-500 md:text-xl leading-tight lg:leading-tighter lg:text-3xl mb-8" >
+        
+        <Fragment set:html={aboutData.description} />  
+        
+      </h3>
+    </div>
+  </div>
+</section>
+
+<!-- Who we are (5 boxes) - has a scroll locked section-->
+<WhoweAre /> 
+
+<section
+    class="mx-auto max-w-[85rem] px-4 py-14 sm:px-6 md:py-10 lg:px-8 lg:py-8"
+  >
+  
+  <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 md:pb-2 lg:px-0 lg:pb-2 backdrop-filter backdrop-blur-xs ">
+  {/* Section container for the title and subtitle */}
+  <div class="mx-auto mb-10 text-left lg:mb-14 ">
+    
+    <h3
+      class="font-semibold text-balance text-xl text-telomere-500 md:text-xl leading-tight lg:leading-tighter lg:text-3xl mb-8" 
+    >
+       With teams across the <span class="text-telomere-600">United States</span> and <span class="text-telomere-600">India</span>, we bring together global reach, technical depth, and cost-effective delivery.
+      
+    </h3>
+    
+  </div>
+</div>
+</section>
+
+<HowWeWork />
+
+<section class="bg-telomere-900 ">
+
+  <div
+      class="max-w-[85rem] mx-auto group relative isolate overflow-hidden p-5 sm:p-11"
+    >
+    {/* Statistics Section */}
+      <div class="mx-auto px-12 max-w-2xl lg:mx-0 lg:max-w-none z-10">
+        <dl
+          class="grid grid-cols-2 gap-8 sm:mt-5 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {
+            aboutData.statistics.map((stat) => (
+              <div class="flex flex-col-reverse gap-1 self-start">
+                <dt class="text-base/7 text-telomere-500">{stat.label}</dt>
+                <dd class="text-4xl font-semibold tracking-tight text-telomere-500">
+                  {stat.value}
+                </dd>
+              </div>
+              
+            ))
+          }
+        </dl>
+        <div
+        class="group pointer-events-none absolute inset-0 w-full -top-[10%] h-[120%] rounded-xl bg-linear-to-r/oklch from-teal-200 to-off-white opacity-0 transition duration-1000 group-hover:opacity-10"
+      />
+      </div>
+    </div>  
+</section>
+
+<!-- Global perspecttive -->
+
+
+
+<!-- Looking ahead -->
+
+
+
+<!-- Closing message -->
+
+
+<section>
+<div
+    class="mainservice relative isolate  overflow-hidden bg-white px-6 pt-6 sm:px-16 md:pt-8 lg:flex lg:gap-x-18 lg:px-24"
+  >
+    
+    <div class="w-full md:max-w-6xl py-12 px-4">
+      <div class=" mx-auto ">
+        
+        {/* Grid Layout: Intro Left */}
+        <div class="flex flex-col">
+          <div class="w-full">
+
+            <p class="text-gray-600 text-sm font-medium tracking-wide uppercase my-6">
+              Global Presence
+            </p>
+            <h1 class="text-2xl font-medium tracking-tight text-balance text-teal-800 md:text-3xl md:leading-tight ">
+              Headquarters: Columbia, Maryland, USA </br>
+              Delivery Hubs: Hyderabad & Jaipur, India
+            </h1>
+            <p class="pt-8 text-lg"> This blend of U.S. oversight and Indian talent allows us to <span class="font-semibold text-telomere-600">scale projects quickly while maintaining exceptional quality</span>.</p>
+          
+          </div>
+          
+          <!-- <ButtonBanner 
+              text="Insights and perspectives on technology, ROI, and the future of business." 
+              buttonText="Read Article" 
+              buttonLink="#" 
+            /> -->
+        </div>
+      </div>
+    </div>
+      {/* right*/}
+    <div class="w-full py-12 px-4 content-between">
+      <div class="max-w-7xl mx-auto">
+        
+          
+        <div class="flex flex-col content-between">
+          
+      
+          <div class="w-full items-center">
+            <p class="text-sm font-medium tracking-wide uppercase my-6">
+              Looking Ahead
+            </p>
+            <p class="py-2 text-lg"> 
+              As we expand into 2025 and beyond, Telomere is investing heavily in <span class="font-semibold text-telomere-600">AI-driven consulting, cloud-native data solutions, and next-generation analytics platforms</span>. We are continuously adopting tools like <span class="font-semibold text-telomere-600">Kleene.AI, GrimesAI, and Copilot </span>integrations to stay ahead of the curve and maximize client ROI.
+            </p>
+
+            
+            <p class="py-6 text-lg">
+              <span class="font-semibold text-telomere-600">Our mission remains constant:</span> to transform raw ideas into technology products that accelerate strategy, drive innovation, and deliver lasting results.
+            </p>
+
+
+            <!-- <ButtonBanner 
+              text="See how we’ve helped businesses turn challenges into measurable results." 
+              buttonText="Explore Case Studies" 
+              buttonLink="#" 
+            /> -->
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+
+
+{/* Expertise Section */}
+  <section class="mx-auto max-w-[85rem] px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+    <div
+      class="group relative isolate overflow-hidden rounded-3xl bg-gradient-to-tr from-telomere-600 to-telomere-500 p-5 sm:p-11 text-white"
+    >
+      <div
+        class="group pointer-events-none absolute inset-0 -top-[10%] h-[120%] w-full rounded-xl bg-linear-to-r/oklch from-telomere-500 to-telomere-600 opacity-0 transition duration-1000 group-hover:opacity-100"
+      >
+      </div>
+      <div class="svgBlock mx-auto max-w-7xl">
+        <h2
+          class="relative text-balance pl-4 text-2xl font-medium md:text-3xl md:leading-tight"
+        >
+          {expertiseData.title}
+        </h2>
+        <dl
+          class="relative mt-10 grid max-w-xl grid-cols-1 items-start text-base/7 sm:max-w-none lg:grid-flow-row-dense lg:auto-rows-fr lg:grid-cols-5"
+        >
+          {
+            expertiseData.expertise.map((item, index) => (
+              <div
+                class={`px-5 py-5 sm:px-10 lg:py-0 
+                ${index !== expertiseData.expertise.length - 1 ? "border-r border-slate-400" : ""}`}
+              >
+                <dt class="text-balance text-lg font-semibold ">
+                  {item.title}
+                </dt>
+                <dd class="mt-2 text-lg text-pretty ">
+                  {item.description}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+<CTA
+  title="Curious what high-ROI insights look like for your business?"
+  subTitle="Your data could be working harder — let’s discuss how."
+  primaryCTA={{
+    text: "Schedule a meeting",
+    dataOpenDialog: "#contact-modal",
+    dataSource: "homepage"
+  }}
+/>
+  <style>
+    .svgBlock::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url(/telo_tile1.svg);
+      background-repeat: repeat;
+      background-position: right top;
+      background-size: 20px, 20px;
+      opacity: 0.05;
+      background-clip: padding-box;
+     mask-image: linear-gradient(270deg, rgb(0, 0, 0), rgba(0, 0, 0, 0)); 
+      pointer-events: none;
+    }
+  </style>
+</BaseLayout>

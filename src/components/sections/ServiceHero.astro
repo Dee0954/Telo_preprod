@@ -1,0 +1,60 @@
+---
+import Image from "astro:assets";
+import DynamicBreadcrumb from "@common/DynamicBreadcrumb.astro";
+
+export interface Props {
+  title: string;
+  heading: string;
+  description: string;
+  image: string;
+}
+
+const { title, heading, description, image } = Astro.props;
+---
+
+<section class="servhero relative rounded-b-[3rem] overflow-hidden">
+  <div class="mx-auto max-w-6xl space-y-8 px-6 pt-24 md:pt-32">
+
+    
+  <div class="max-w-7xl flex flex-col md:flex-row gap-0 md:gap-4 xs:px-8 md:px-2 pt-4 pb-12 lg:pt-0 lg:pb-6 overflow-hidden">
+  <div class="md:w-3/5 flex flex-col min-w-0"> 
+    <DynamicBreadcrumb currentPageTitle={title} />
+    
+    <h4
+      data-animate="fade-up"
+      class="text-xl font-medium text-balance text-telomere-800 py-4 pt-12 md:pb-8 break-words "
+    >
+      {title}
+    </h4>
+
+    <h1
+      data-animate="fade-up"
+      data-delay="200"
+      class="text-4xl pt-8 md:py-2 lg:max-w-4/5 text-pretty sm:text-3xl md:text-5xl text-white overflow-wrap-anywhere font-medium" 
+      
+    >
+      {heading}
+    </h1>
+
+    <p
+      data-animate="fade-up"
+      data-delay="400"
+      class="mt-8 text-md font-light text-pretty sm:text-xl/8 text-white break-words"
+    >
+      {description}
+    </p>
+  </div>
+
+  <!-- Image (1/3 width) -->
+  <div 
+    data-animate="fade-left"
+    data-delay="500"
+    class="w-[80vw] md:w-2/5 mx-auto flex-shrink-0 flex align-end pt-6 lg:pt-2" 
+  
+  >
+    <img src={image} alt={title} class="w-full z-10" />
+  </div>
+</div>
+  
+  </div>
+</section>

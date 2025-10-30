@@ -1,0 +1,193 @@
+---
+// ContactForm.astro - Modified for modal use
+const { action = "#", method = "POST" } = Astro.props;
+---
+
+<form 
+  name="contact"
+  class="modal-form space-y-4" 
+  method={method} 
+  action={action}
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+>
+  {/* Hidden fields for Netlify */}
+  <input type="hidden" name="form-name" value="contact" />
+  <input type="hidden" name="source" data-source-field value="" />
+  <div class="hidden">
+    <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+  </div>
+
+  {/* Form Fields */}
+  <div class="form-fields flex flex-col gap-4">
+    <div>
+      <label for="contact-name" class="block text-sm font-medium text-gray-700 mb-1">Name *</label>
+      <input 
+        type="text" 
+        id="contact-name" 
+        name="name" 
+        required 
+        class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+        placeholder="Your full name"
+      />
+    </div>
+    
+    <div>
+      <label for="contact-email" class="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+      <input 
+        type="email" 
+        id="contact-email" 
+        name="email" 
+        required 
+        class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+        placeholder="your.email@example.com"
+      />
+    </div>
+    
+    <div>
+      <label for="contact-phone" class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+      <input 
+        type="tel" 
+        id="contact-phone" 
+        name="phone" 
+        class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+        placeholder="Your phone number"
+      />
+    </div>
+    
+    <div>
+      <label for="contact-message" class="block text-sm font-medium text-gray-700 mb-1">Message *</label>
+      <textarea 
+        id="contact-message" 
+        name="message" 
+        rows="4" 
+        required
+        class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-vertical"
+        placeholder="Tell us how we can help..."
+      ></textarea>
+    </div>
+  </div>
+
+  {/* Success/Error Messages - Replace form fields when shown */}
+  <div class="form-message-container hidden">
+    <div class="form-message text-center py-8">
+      <!-- Message content will be inserted here Success-->
+       
+    </div>
+    
+    <div class="flex justify-center gap-3">
+      <button 
+        type="button" 
+        class="close-modal-btn px-6 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 transition-colors"
+      >
+        Close
+      </button>
+      {/* <button 
+        type="button" 
+        class="send-another-btn px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors hidden"
+      >
+        Send Another Message
+      </button> */}
+    </div>
+  </div>
+
+  {/* Form Buttons */}
+  <div class="form-buttons flex gap-3 pt-4 pb-8">
+    <button 
+      type="button" 
+      class="cancel-btn flex-1 px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
+    >
+      Cancel
+    </button>
+    <button 
+      type="submit" 
+      class="submit-btn flex-1 px-4 py-2 bg-telomere-500 text-white rounded-md hover:bg-telomere-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+    >
+      <span class="btn-text">Send Message</span>
+      <span class="spinner hidden ml-2">
+        <svg class="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+      </span>
+    </button>
+  </div>
+</form>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.querySelector('.modal-form[name="contact"]');
+    
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const submitBtn = form.querySelector('.submit-btn');
+        const btnText = form.querySelector('.btn-text');
+        const spinner = form.querySelector('.spinner');
+        
+        // Show loading state
+        submitBtn.disabled = true;
+        btnText.textContent = 'Sending...';
+        spinner.classList.remove('hidden');
+        
+        try {
+          const formData = new FormData(form);
+          
+          // Netlify form submission
+          const response = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(formData).toString()
+          });
+          
+          // Dispatch event to modal
+          const event = new CustomEvent('form-submitted', {
+            detail: { success: response.ok }
+          });
+          document.dispatchEvent(event);
+          
+          if (!response.ok) throw new Error('Form submission failed');
+          
+        } catch (error) {
+          console.error('Form submission error:', error);
+          const event = new CustomEvent('form-submitted', {
+            detail: { success: false }
+          });
+          document.dispatchEvent(event);
+        } finally {
+          // Reset loading state
+          submitBtn.disabled = false;
+          btnText.textContent = 'Send Message';
+          spinner.classList.add('hidden');
+        }
+      });
+    }
+  });
+</script>
+
+<style>
+  .form-message-container {
+    transition: all 0.3s ease-in-out;
+  }
+
+  .form-fields,
+  .form-buttons {
+    transition: all 0.3s ease-in-out;
+  }
+
+  .hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+  }
+
+  .spinner svg {
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+</style>

@@ -1,0 +1,16 @@
+---
+// ServicesCarouselScript.astro
+---
+<script type="module">
+  const swiper = new Swiper('.js-fc-swiper', {
+    // your swiper config here
+  });
+
+  const next_btn = document.querySelector('.js-fc-btn-next');
+  const prev_btn = document.querySelector('.js-fc-btn-prev');
+
+  if (next_btn && prev_btn) {
+    next_btn.addEventListener('click', () => swiper.slideNext());
+    prev_btn.addEventListener('click', () => swiper.slidePrev());
+  }
+</script>

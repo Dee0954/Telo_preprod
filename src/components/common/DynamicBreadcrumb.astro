@@ -1,0 +1,46 @@
+---
+// src/components/DynamicBreadcrumb.astro
+export interface Props {
+  currentPageTitle: string;
+}
+
+const { currentPageTitle } = Astro.props;
+const url = Astro.url;
+const pathnames = url.pathname.split('/').filter(Boolean);
+
+// Generate breadcrumb items
+const items = pathnames.map((segment, index) => {
+  const href = '/' + pathnames.slice(0, index + 1).join('/');
+  let title = segment.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+  
+  // Custom titles for specific segments
+  const titleMap: Record<string, string> = {
+    'blog': 'Blog',
+    'about': 'About Us',
+    // Add more mappings as needed
+  };
+  
+  return {
+    title: titleMap[segment] || title,
+    href: index === pathnames.length - 1 ? '#' : href
+  };
+});
+
+// Add home as first item
+items.unshift({ title: 'Home', href: '/' });
+---
+
+<nav aria-label="Breadcrumb" class="breadcrumb">
+  <ol>
+    {items.map((item, index) => (
+      <li>
+        {index === items.length - 1 ? (
+          <span aria-current="page">{currentPageTitle}</span>
+        ) : (
+          <a href={item.href}>{item.title}</a>
+        )}
+        {index < items.length - 1 && <span class="separator">/</span>}
+      </li>
+    ))}
+  </ol>
+</nav>

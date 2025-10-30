@@ -1,0 +1,230 @@
+---
+// ContactForm.astro - Fixed for proper modal integration
+const { action = "#", method = "POST" } = Astro.props;
+---
+
+<form 
+  name="contact"
+  class="modal-form space-y-4" 
+  method={method} 
+  action={action}
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+>
+  {/* Hidden fields for Netlify */}
+  <input type="hidden" name="form-name" value="contact" />
+  <input type="hidden" name="source" data-source-field value="" />
+  <div class="hidden">
+    <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+  </div>
+
+  {/* Form Fields */}
+  <div class="form-fields">
+    <div>
+      <label for="contact-name" class="block text-sm font-medium text-gray-700 mb-1">Name *</label>
+      <input 
+        type="text" 
+        id="contact-name" 
+        name="name" 
+        required 
+        class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+        placeholder="Your full name"
+      />
+    </div>
+    
+    <div>
+      <label for="contact-email" class="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+      <input 
+        type="email" 
+        id="contact-email" 
+        name="email" 
+        required 
+        class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+        placeholder="your.email@example.com"
+      />
+    </div>
+    
+    <div>
+      <label for="contact-phone" class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+      <input 
+        type="tel" 
+        id="contact-phone" 
+        name="phone" 
+        class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+        placeholder="Your phone number"
+      />
+    </div>
+    
+    <div>
+      <label for="contact-message" class="block text-sm font-medium text-gray-700 mb-1">Message *</label>
+      <textarea 
+        id="contact-message" 
+        name="message" 
+        rows="4" 
+        required
+        class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-vertical"
+        placeholder="Tell us how we can help..."
+      ></textarea>
+    </div>
+  </div>
+
+  {/* Form Buttons */}
+  <div class="form-buttons flex gap-3 pt-4">
+    <button 
+      type="button" 
+      class="cancel-btn flex-1 px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
+    >
+      Cancel
+    </button>
+    <button 
+      type="submit" 
+      class="submit-btn flex-1 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+    >
+      <span class="btn-text">Send Message</span>
+      <span class="spinner hidden ml-2">
+        <svg class="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+      </span>
+    </button>
+  </div>
+</form>
+
+<script is:inline>
+  class ModalContactForm {
+    constructor() {
+      this.forms = document.querySelectorAll('.modal-form[name="contact"]');
+      this.messages = {
+        success: "Your message has been sent successfully! We'll get back to you soon.",
+        error: "Something went wrong. Please try again or contact us directly.",
+        submitting: "Sending..."
+      };
+
+      this.init();
+    }
+
+    init() {
+      this.forms.forEach(form => {
+        this.bindForm(form);
+      });
+
+      // Watch for new forms (in case modals are dynamically added)
+      const observer = new MutationObserver(() => {
+        this.forms = document.querySelectorAll('.modal-form[name="contact"]');
+        this.forms.forEach(form => {
+          if (!form.dataset.bound) {
+            this.bindForm(form);
+          }
+        });
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+
+    bindForm(form) {
+      if (form.dataset.bound) return;
+      form.dataset.bound = 'true';
+
+      const submitBtn = form.querySelector('.submit-btn');
+      const btnText = form.querySelector('.btn-text');
+      const spinner = form.querySelector('.spinner');
+      const cancelBtn = form.querySelector('.cancel-btn');
+
+      // Form submission
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await this.handleSubmit(form, { submitBtn, btnText, spinner });
+      });
+
+      // Cancel button - close modal
+      cancelBtn?.addEventListener('click', () => {
+        const modal = form.closest('dialog');
+        if (modal) {
+          modal.close();
+          form.reset();
+        }
+      });
+    }
+
+    async handleSubmit(form, elements) {
+      const { submitBtn, btnText, spinner } = elements;
+      
+      try {
+        // Show loading state
+        this.setLoadingState(submitBtn, btnText, spinner, true);
+
+        const formData = new FormData(form);
+        
+        const response = await fetch('/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: new URLSearchParams(formData).toString()
+        });
+
+        // Dispatch custom event to modal with result
+        const resultEvent = new CustomEvent('contact-form-result', {
+          detail: { success: response.ok }
+        });
+        document.dispatchEvent(resultEvent);
+
+        if (!response.ok) {
+          throw new Error('Form submission failed');
+        }
+
+      } catch (error) {
+        console.error('Form submission error:', error);
+        // Dispatch error event
+        const resultEvent = new CustomEvent('contact-form-result', {
+          detail: { success: false }
+        });
+        document.dispatchEvent(resultEvent);
+      } finally {
+        this.setLoadingState(submitBtn, btnText, spinner, false);
+      }
+    }
+
+    setLoadingState(submitBtn, btnText, spinner, loading) {
+      if (!submitBtn || !btnText || !spinner) return;
+
+      if (loading) {
+        submitBtn.disabled = true;
+        btnText.textContent = this.messages.submitting;
+        spinner.classList.remove('hidden');
+        submitBtn.classList.add('opacity-75');
+      } else {
+        submitBtn.disabled = false;
+        btnText.textContent = 'Send Message';
+        spinner.classList.add('hidden');
+        submitBtn.classList.remove('opacity-75');
+      }
+    }
+  }
+
+  // Initialize
+  function initModalContactForm() {
+    new ModalContactForm();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initModalContactForm);
+  } else {
+    initModalContactForm();
+  }
+</script>
+
+<style>
+  .form-fields {
+    transition: all 0.3s ease-in-out;
+  }
+
+  .spinner svg {
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+</style>
